@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mass Media Career Atlas &amp; Live Opportunity Radar — India 2026</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #090f1d;
+      --bg-surface: #111827;
+      --bg-surface-2: #1e293b;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
+    html:not(.dark) {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f8fafc;
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-dim: #64748b;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+    .surface-2 {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+    .text-main { color: var(--text-main); }
+    .text-sub { color: var(--text-sub); }
+    .text-dim { color: var(--text-dim); }
+    /* Tree branch connectors */
+    .tree-branch {
+      position: relative;
+      padding-left: 1.25rem;
+      border-left: 2px solid var(--border-subtle);
+      margin-left: 0.65rem;
+    }
+    .tree-node-line::before {
+      content: '';
+      position: absolute;
+      left: -1.25rem;
+      top: 1.15rem;
+      width: 1rem;
+      height: 2px;
+      background-color: var(--border-subtle);
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-cyan-500/30">
+
+  <!-- ===================== TOP HEADER & NAVIGATION ===================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#090f1d]/90 dark:bg-[#090f1d]/90 border-b border-[var(--border-subtle)]" id="main-header">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-violet-600 flex items-center justify-center text-white font-black text-lg shadow-lg shadow-cyan-500/20 shrink-0">
+            M
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-main truncate">
+                Mass Media Career Atlas &amp; Opportunity Radar
+              </h1>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+                India 2026
+              </span>
+              <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                All 5 Upgrades Live • Static Build
+              </span>
+            </div>
+            <p class="text-[11px] text-dim truncate">
+              6 Clusters • 20 Job Families • <span id="hdr-role-count">147</span> Roles • 60 Indian JDs • 40 Anonymized CV Blueprints
+            </p>
+          </div>
+        </div>
+
+        <!-- Theme Toggle & Quick Reset -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleTheme()" id="theme-btn" class="px-3 py-1.5 rounded-xl surface-2 text-xs font-semibold text-sub hover:text-main transition" title="Toggle Dark/Light Theme">
+            ☀️ Light
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Tab Bar -->
+      <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="Primary Sections">
+        <button type="button" data-tab="radar" onclick="switchTab('radar')" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
+          <span>📡</span> Opportunity Radar <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-cyan-500/20 text-cyan-300">60 JDs</span>
+        </button>
+        <button type="button" data-tab="tree" onclick="switchTab('tree')" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
+          <span>🌳</span> Career Tree &amp; CVs
+        </button>
+        <button type="button" data-tab="fitcheck" onclick="switchTab('fitcheck')" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
+          <span>🎯</span> Resume Fit Check
+        </button>
+        <button type="button" data-tab="dream" onclick="switchTab('dream')" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
+          <span>🚀</span> Dream Simulator &amp; Pivots
+        </button>
+        <button type="button" data-tab="ladders" onclick="switchTab('ladders')" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
+          <span>🪜</span> Bottom-to-Top Ladders
+        </button>
+        <button type="button" data-tab="smj" onclick="switchTab('smj')" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5">
+          <span>📱</span> Social Media Journalism
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Subtle Inline Toast Notification (No alert() used anywhere) -->
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-cyan-600 text-white text-xs font-bold shadow-xl border border-cyan-400/40 transition-all"></div>
+
+  <!-- ===================== MAIN CONTENT CONTAINER ===================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- ================================================================
+         TAB 1: OPPORTUNITY RADAR (UPGRADES 4 & 5 INTEGRATED)
+         ================================================================ -->
+    <section id="tab-radar" class="tab-panel space-y-5">
+      <!-- Hero KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="surface-card rounded-2xl p-4">
+          <div class="text-[11px] font-semibold text-dim uppercase tracking-wider">Est. Active India Openings</div>
+          <div class="text-2xl sm:text-3xl font-black text-cyan-400 mt-1" id="radar-kpi-openings">18,450+</div>
+          <div class="text-[11px] text-sub mt-0.5" id="radar-kpi-scope">Across 9 hubs &amp; 20 families</div>
+        </div>
+        <div class="surface-card rounded-2xl p-4">
+          <div class="text-[11px] font-semibold text-dim uppercase tracking-wider">Fresher Share (0–1 yr)</div>
+          <div class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1" id="radar-kpi-fresher">27%</div>
+          <div class="text-[11px] text-sub mt-0.5">100% require live portfolio proof</div>
+        </div>
+        <div class="surface-card rounded-2xl p-4">
+          <div class="text-[11px] font-semibold text-dim uppercase tracking-wider">Structured Benchmark JDs</div>
+          <div class="text-2xl sm:text-3xl font-black text-violet-400 mt-1" id="radar-kpi-jds">60</div>
+          <div class="text-[11px] text-sub mt-0.5">3 tiers × all 20 job families</div>
+        </div>
+        <div class="surface-card rounded-2xl p-4">
+          <div class="text-[11px] font-semibold text-dim uppercase tracking-wider">Median Fresher Starting Pay</div>
+          <div class="text-2xl sm:text-3xl font-black text-amber-400 mt-1" id="radar-kpi-pay">₹4.2 LPA</div>
+          <div class="text-[11px] text-sub mt-0.5">₹3.0L–₹7.5L (Hub &amp; stream varied)</div>
+        </div>
+      </div>
+
+      <!-- Active Filter Bar -->
+      <div class="surface-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-extrabold text-dim uppercase tracking-wider text-[10px]">Active Drill-Down:</span>
+          <span id="radar-crumb-city" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 font-bold">📍 All India</span>
+          <span class="text-dim">→</span>
+          <span id="radar-crumb-exp" class="px-2.5 py-1 rounded-lg bg-violet-500/15 text-violet-400 font-bold">⏱️ All Experience</span>
+          <span class="text-dim">→</span>
+          <span id="radar-crumb-fam" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-bold">📂 All 20 Families</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Work Mode Filter -->
+          <div class="flex items-center gap-1 p-1 rounded-xl surface-2" id="radar-workmode-pills">
+            <button type="button" onclick="setRadarWorkMode('ALL')" data-wm="ALL" class="wm-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">All Modes</button>
+            <button type="button" onclick="setRadarWorkMode('Hybrid')" data-wm="Hybrid" class="wm-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">Hybrid</button>
+            <button type="button" onclick="setRadarWorkMode('On-site')" data-wm="On-site" class="wm-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">On-site</button>
+            <button type="button" onclick="setRadarWorkMode('Remote')" data-wm="Remote" class="wm-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">Remote</button>
+          </div>
+          <!-- Upgrade 5: UG Eligibility Gate Toggle -->
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl surface-2 text-[11px] font-bold text-sub cursor-pointer select-none">
+            <input type="checkbox" id="radar-ug-only" onchange="toggleRadarUgOnly()" class="rounded accent-emerald-500" />
+            <span>🌱 UG Entry-Only</span>
+          </label>
+          <button type="button" onclick="resetRadarFilters()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-[11px] font-bold transition">
+            ↺ Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 1: Clickable Indian Locations Grid -->
+      <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-main">1. Select Location (India Media Hubs — Dec 2026)</h2>
+            <p class="text-xs text-dim">Click any city card to drill down into experience tiers, hiring families, and live JDs.</p>
+          </div>
+          <span class="text-[11px] font-semibold text-cyan-400">Click again to clear city</span>
+        </div>
+        <div id="radar-locations-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
+      </div>
+
+      <!-- Step 2 & Step 3: Experience Split + Family Demand Bars -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Experience Range Split -->
+        <div class="lg:col-span-5 surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 class="text-sm font-extrabold text-main">2. Split by Experience Band</h2>
+            <p class="text-xs text-dim">Click any band to filter roles &amp; JDs by seniority.</p>
+          </div>
+          <div id="radar-exp-bars" class="space-y-2.5"></div>
+          <div class="pt-3 border-t border-[var(--border-subtle)] text-[11px] text-dim leading-relaxed">
+            <strong class="text-main">Fresher Tip:</strong> 0–1 yr and 1–3 yr tiers together represent <strong class="text-emerald-400">~62%</strong> of open Indian digital media hiring, led by Social Media, Content, PR, Video/Reels, and AdOps.
+          </div>
+        </div>
+
+        <!-- Job Family Availability Bars -->
+        <div class="lg:col-span-7 surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-main">3. Availability by Job Family (All 20 Streams)</h2>
+              <p class="text-xs text-dim">Click any family bar to filter the 60-JD benchmark cards below.</p>
+            </div>
+            <button type="button" onclick="setRadarFamily('ALL')" class="text-[11px] font-bold text-cyan-400 hover:underline">Show All 20</button>
+          </div>
+          <div id="radar-family-bars" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[340px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Step 4: 60 Structured Indian Job Openings -->
+      <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-main">
+              4. Structured Indian Job Openings (<span id="radar-jd-count" class="text-cyan-400">60</span> Matching JDs)
+            </h2>
+            <p class="text-xs text-dim">
+              Includes Work Mode, Eligibility Gate badges (Upgrade 5), Required vs. Preferred skills, INR LPA bands, and 1-click live portal search.
+            </p>
+          </div>
+          <input type="text" id="radar-search-input" oninput="renderRadarJDs()" placeholder="Search title, skill, city, or employer..." class="w-full sm:w-72 px-3 py-2 rounded-xl surface-2 text-xs text-main placeholder:text-dim focus:outline-none focus:ring-2 focus:ring-cyan-500/50" />
+        </div>
+        <div id="radar-jds-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 2: EXPANDABLE CAREER TREE + CV BLUEPRINTS (UPGRADES 2 & 5)
+         ================================================================ -->
+    <section id="tab-tree" class="tab-panel hidden space-y-4">
+      <!-- Search, Expand Controls & Filter Chips -->
+      <div class="surface-card rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-[220px]">
+            <input type="text" id="tree-search" oninput="onTreeSearch(this.value)" placeholder="Search any of 147 roles, families, or skills (e.g., OSINT, Podcast, UX Writer, AdOps)..." class="w-full pl-9 pr-3 py-2.5 rounded-xl surface-2 text-xs sm:text-sm text-main placeholder:text-dim focus:outline-none focus:ring-2 focus:ring-cyan-500/50" />
+            <span class="absolute left-3 top-2.5 text-dim text-sm">🔍</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="treeExpandAll()" class="px-3 py-2 rounded-xl surface-2 hover:bg-cyan-500/15 text-xs font-bold text-sub hover:text-cyan-400 transition">Expand All</button>
+            <button type="button" onclick="treeFamiliesOnly()" class="px-3 py-2 rounded-xl surface-2 hover:bg-cyan-500/15 text-xs font-bold text-sub hover:text-cyan-400 transition">Families Only</button>
+            <button type="button" onclick="treeCollapseAll()" class="px-3 py-2 rounded-xl surface-2 hover:bg-cyan-500/15 text-xs font-bold text-sub hover:text-cyan-400 transition">Collapse All</button>
+          </div>
+        </div>
+        <!-- Filter Pills including Upgrade 5 Eligibility Gates -->
+        <div id="tree-filter-pills" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- Split Workspace: Left Interactive Tree | Right Intelligence & CV Blueprint Drawer -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-7 surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+            <div>
+              <h2 class="text-sm font-extrabold text-main">Hierarchical Mass Media Career Tree</h2>
+              <p class="text-[11px] text-dim">Click clusters/families to expand or collapse. Click any family or role to inspect its ladder &amp; CV blueprint.</p>
+            </div>
+            <span id="tree-match-badge" class="px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400 text-[11px] font-bold">Showing all</span>
+          </div>
+          <div id="tree-container" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Right Intelligence Panel -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-28 surface-card rounded-2xl p-4 sm:p-5 space-y-0" id="tree-detail-panel"></aside>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 3: RESUME-TO-ROLE FIT CHECK SANDBOX (UPGRADE 1)
+         ================================================================ -->
+    <section id="tab-fitcheck" class="tab-panel hidden space-y-5">
+      <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-cyan-500/15 text-cyan-400">Upgrade 1 • Client-Side Hybrid Matcher</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-main mt-1">🎯 Interactive Resume-to-Role Fit Check Sandbox</h2>
+          <p class="text-xs text-dim mt-0.5">
+            Load an anonymized Indian persona or paste your own CV to test Direct Matches, Adjacent Career Pivots, Skill Gaps, and Seniority/UGC-NET Eligibility Gates.
+          </p>
+        </div>
+        <button type="button" onclick="runFitCheckEngine()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-extrabold shadow-lg shadow-cyan-500/20 hover:opacity-95 transition">
+          ⚡ Re-Run Hybrid Match
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left Input Column -->
+        <div class="lg:col-span-5 surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-dim mb-2">1. Pick an Anonymized Indian Persona (Zero-PII)</div>
+            <div id="fc-persona-pills" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- What-If Profile Overrides -->
+          <div class="surface-2 rounded-xl p-3.5 space-y-3">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-400">2. What-If Eligibility Controls</div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-sub">Degree Level</span>
+              <div class="flex gap-1">
+                <button type="button" onclick="setFcDegree('UG')" data-deg="UG" class="fc-deg-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">UG</button>
+                <button type="button" onclick="setFcDegree('PG')" data-deg="PG" class="fc-deg-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">PG</button>
+                <button type="button" onclick="setFcDegree('PhD')" data-deg="PhD" class="fc-deg-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">PhD</button>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-sub">Relevant Experience</span>
+                <span id="fc-exp-val" class="text-cyan-400">0.0 yrs</span>
+              </div>
+              <input type="range" id="fc-exp-slider" min="0" max="8" step="0.5" value="0" oninput="onFcExpChange(this.value)" class="w-full accent-cyan-500 cursor-pointer" />
+            </div>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-sub cursor-pointer">
+                <input type="checkbox" id="fc-portfolio-toggle" checked onchange="onFcToggleChange()" class="accent-emerald-500" />
+                <span>📎 Live Portfolio Attached</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-sub cursor-pointer">
+                <input type="checkbox" id="fc-ugc-toggle" onchange="onFcToggleChange()" class="accent-amber-500" />
+                <span>🎓 UGC-NET Qualified</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Editable Resume Textarea -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="fc-resume-input" class="text-[11px] font-extrabold uppercase tracking-wider text-dim">3. Resume Text (Editable / Paste Yours)</label>
+              <button type="button" onclick="clearFcInput()" class="text-[11px] font-bold text-rose-400 hover:underline">Clear</button>
+            </div>
+            <textarea id="fc-resume-input" rows="10" oninput="runFitCheckEngine()" class="w-full p-3 rounded-xl surface-2 text-xs text-main font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-cyan-500/50" placeholder="Paste your skills, internships, tools, and projects here..."></textarea>
+          </div>
+        </div>
+
+        <!-- Right Matching Results Column -->
+        <div class="lg:col-span-7 space-y-4" id="fc-results-panel"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 4: DREAM CAREER SIMULATOR + ADJACENT PIVOT MATRIX (UPGRADE 3)
+         ================================================================ -->
+    <section id="tab-dream" class="tab-panel hidden space-y-5">
+      <!-- Controls Header -->
+      <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-violet-500/15 text-violet-400">Upgrade 3 • 10-Year Ascent + Skill Gap Pivot Matrix</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-main mt-1">🚀 Fresher-to-Leadership Dream Career Simulator</h2>
+            <p class="text-xs text-dim">Visualize your 10-year Indian salary trajectory, 90-day fresher launchpad, and high-pay lateral pivots.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="dream-family-select" class="block text-[11px] font-bold text-dim mb-1">Starting Job Family</label>
+            <select id="dream-family-select" onchange="onDreamChange()" class="w-full px-3 py-2.5 rounded-xl surface-2 text-xs font-bold text-main focus:outline-none focus:ring-2 focus:ring-cyan-500/50"></select>
+          </div>
+          <div>
+            <label for="dream-city-select" class="block text-[11px] font-bold text-dim mb-1">Starting Indian Hub</label>
+            <select id="dream-city-select" onchange="onDreamChange()" class="w-full px-3 py-2.5 rounded-xl surface-2 text-xs font-bold text-main focus:outline-none focus:ring-2 focus:ring-cyan-500/50"></select>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold text-dim mb-1">Career Growth Track</span>
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl surface-2">
+              <button type="button" onclick="setDreamMode('steady')" id="dream-mode-steady" class="py-1.5 rounded-lg text-xs font-bold transition">🌱 Steady Organic</button>
+              <button type="button" onclick="setDreamMode('fast')" id="dream-mode-fast" class="py-1.5 rounded-lg text-xs font-bold transition">⚡ AI + Portfolio</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator Output Area -->
+      <div id="dream-output" class="space-y-5"></div>
+    </section>
+
+    <!-- ================================================================
+         TAB 5: BOTTOM-TO-TOP LADDERS GALLERY
+         ================================================================ -->
+    <section id="tab-ladders" class="tab-panel hidden space-y-4">
+      <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-main">🪜 All 20 Bottom-to-Top Career Progression Ladders (India 2026)</h2>
+          <p class="text-xs text-dim">Every ladder climbs bottom-to-top: Tier 1 Fresher at the base up to Tier 4 Leadership at the summit.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-dim">Sort by:</span>
+          <select id="ladders-sort" onchange="renderLaddersGallery()" class="px-3 py-2 rounded-xl surface-2 text-xs font-bold text-main focus:outline-none">
+            <option value="ceiling">Highest Leadership Ceiling (₹ LPA)</option>
+            <option value="fresher">Most Fresher Openings</option>
+            <option value="start">Highest Starting Pay</option>
+            <option value="id">Taxonomy Order (F01–F20)</option>
+          </select>
+        </div>
+      </div>
+      <div id="ladders-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ================================================================
+         TAB 6: SOCIAL MEDIA JOURNALISM 4-TRACK HUB
+         ================================================================ -->
+    <section id="tab-smj" class="tab-panel hidden space-y-5">
+      <div class="surface-card rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-cyan-500/10 via-transparent to-rose-500/10 border-cyan-500/30">
+        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-400 border border-rose-500/30">
+          Dedicated Research Spotlight • Bridging F01, F02, F04 &amp; F11
+        </span>
+        <h2 class="text-lg sm:text-xl font-black text-main mt-2">📱 Social Media Journalism (SMJ) — 4 Functional Tracks in India (2026)</h2>
+        <p class="text-xs sm:text-sm text-sub mt-1 max-w-3xl leading-relaxed">
+          Social Media Journalism is not brand marketing — it sits at the intersection of editorial verification, vertical mobile video, platform discovery algorithms, and live newsroom audience communities. Below are the 4 distinct tracks hiring Indian JMC graduates today.
+        </p>
+      </div>
+      <div id="smj-tracks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div class="surface-card rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-extrabold text-main">🇮🇳 Leading Indian Digital-First &amp; Social Newsroom Ecosystems</h3>
+        <div id="smj-orgs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-8 mt-6 border-t border-[var(--border-subtle)] text-center text-[11px] text-dim">
+    Mass Media Career Atlas &amp; Live Opportunity Radar — India 2026 • Static Zero-PII Career Intelligence Build (Domain D01: Media, Content &amp; Communications)
+  </footer>
+
+  <!-- ===================== APPLICATION JAVASCRIPT ===================== -->
+  <script>
+    /* =========================================================================
+       1. CORE TAXONOMY DATA: 6 CLUSTERS, 20 JOB FAMILIES, 147 CANONICAL ROLES
+       ========================================================================= */
+    const CLUSTERS = [
+      { id: 'C1', name: 'Journalism, Newsroom & Verification', icon: '📰', accent: '#06b6d4', desc: 'News gathering, vertical MoJo reporting, OSINT fact-checking, editorial desks, and AI newsroom QA.' },
+      { id: 'C2', name: 'Social Media, Creator Economy & Publishing', icon: '📱', accent: '#ec4899', desc: 'Platform-native storytelling, Reels/Shorts, community growth, long-form publishing, and UGC partnerships.' },
+      { id: 'C3', name: 'Strategic Comms, PR & Public Affairs', icon: '🏛️', accent: '#f59e0b', desc: 'Media relations, corporate reputation, Investor Relations, crisis playbooks, NGO impact, and policy comms.' },
+      { id: 'C4', name: 'Advertising, Performance Marketing & AdOps', icon: '📈', accent: '#10b981', desc: 'Mainline/digital copywriting, acquisition funnels, SEO/GEO discovery, programmatic media buying, and AdOps.' },
+      { id: 'C5', name: 'Audio-Visual, OTT & Experiential Media', icon: '🎬', accent: '#8b5cf6', desc: 'Video editing, cinematography, OTT streaming operations, podcasts, broadcast radio/TV, and live festivals.' },
+      { id: 'C6', name: 'Audience Intelligence, Localization, UX & Academia', icon: '🔬', accent: '#14b8a6', desc: 'Social listening, BARC/GA4 analytics, regional OTT localization, UX microcopy, chatbot flows, and UGC-NET academia.' }
+    ];
+
+    // Role gate codes: 'UG' = UG Entry-Eligible, 'PG' = PG / 2+ Yr Gate, 'NET' = PG/PhD + UGC-NET Gate
+    const FAMILIES = [
+      {
+        id: 'F01', cluster: 'C1', name: 'Journalism & Reporting', jmcFit: 'CORE', openings: 1420, fresherPct: 29,
+        startPay: 3.6, ceilingPay: 28, topHubs: ['Delhi NCR', 'Mumbai', 'Kolkata', 'Bengaluru'],
+        employers: ['The Indian Express', 'The Hindu', 'Scroll.in', 'The Quint', 'NDTV Digital', 'Anandabazar Online'],
+        coreSkills: ['News Reporting', 'Digital Storytelling', 'Mobile Journalism (MoJo)', 'Fact-Checking', 'WordPress CMS', 'Interviewing', 'AP Style', 'Short-Form News Reels', 'Datawrapper', 'InVID/WeVerify'],
+        bridgeSkills: ['OSINT Geolocation', 'Flourish Data Viz', 'RTI & Public Data Analysis'],
+        adjacent: ['F02', 'F04', 'F11', 'F17', 'F19'],
+        ladder: [
+          { tier: 1, title: 'Trainee Reporter / Social Media Journalist', exp: '0–1 yr', pay: '₹3.0–5.0 LPA', focus: 'Field/desk reporting, 60-sec MoJo explainers, daily filing' },
+          { tier: 2, title: 'Multimedia / Beat Correspondent', exp: '2–4 yrs', pay: '₹5.5–9.5 LPA', focus: 'Beat ownership, RTI/data stories, OSINT verification' },
+          { tier: 3, title: 'Senior Correspondent / Investigative Lead', exp: '5–8 yrs', pay: '₹10–18 LPA', focus: 'Long-form investigations, multi-platform series leadership' },
+          { tier: 4, title: 'Bureau Chief / Executive Editor', exp: '9+ yrs', pay: '₹20–32+ LPA', focus: 'Editorial strategy, national bureau & newsroom P&L' }
+        ],
+        roles: [
+          { n: 'Digital Journalist', g: 'UG', smj: 1, nw: 0 }, { n: 'News Reporter', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Multimedia / MoJo Reporter', g: 'UG', smj: 1, nw: 0 }, { n: 'Broadcast Reporter', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Feature Writer', g: 'UG', smj: 0, nw: 0 }, { n: 'Sports Reporter', g: 'UG', smj: 0, nw: 0 },
+          { n: 'News Researcher', g: 'UG', smj: 0, nw: 0 }, { n: 'Fact Checker', g: 'UG', smj: 1, nw: 0 },
+          { n: 'Community / Hyperlocal Reporter', g: 'UG', smj: 1, nw: 0 }, { n: 'News Correspondent', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Social Media Journalist', g: 'UG', smj: 1, nw: 1 }, { n: 'Vertical Video Journalist (Reels/Shorts)', g: 'UG', smj: 1, nw: 1 },
+          { n: 'Investigative Reporter', g: 'PG', smj: 0, nw: 0 }, { n: 'Data Journalist', g: 'PG', smj: 0, nw: 0 },
+          { n: 'OSINT & Disinformation Analyst', g: 'PG', smj: 1, nw: 1 }
+        ]
+      },
+      {
+        id: 'F02', cluster: 'C1', name: 'Newsroom & Editorial', jmcFit: 'CORE', openings: 980, fresherPct: 24,
+        startPay: 3.8, ceilingPay: 30, topHubs: ['Delhi NCR', 'Mumbai', 'Bengaluru', 'Kolkata'],
+        employers: ['Times Internet', 'Hindustan Times Digital', 'Mint', 'The Ken', 'Moneycontrol', 'ABP Digital'],
+        coreSkills: ['Subediting', 'Copy Editing', 'Proofreading', 'CMS Publishing', 'Newsletter Production', 'Headline Optimization', 'Fact Verification', 'Stylebook Compliance', 'Chartbeat', 'Google Discover SEO'],
+        bridgeSkills: ['HITL AI Editorial QA', 'Parse.ly Retention Audits', 'Substack / Beehiiv Growth'],
+        adjacent: ['F01', 'F03', 'F09', 'F15'],
+        ladder: [
+          { tier: 1, title: 'Editorial Assistant / Trainee Sub-Editor', exp: '0–1 yr', pay: '₹3.2–5.0 LPA', focus: 'Copy cleanup, CMS packaging, morning newsletter drafts' },
+          { tier: 2, title: 'Copy Editor / Digital Desk Producer', exp: '2–4 yrs', pay: '₹6.0–10.5 LPA', focus: 'Google Discover optimization, breaking desk coordination' },
+          { tier: 3, title: 'Audience Development / AI Workflow Editor', exp: '5–8 yrs', pay: '₹12–20 LPA', focus: 'Subscriber retention, HITL AI editorial governance' },
+          { tier: 4, title: 'Managing Editor / Head of Editorial', exp: '9+ yrs', pay: '₹22–35+ LPA', focus: 'Newsroom standards, multi-desk product & editorial vision' }
+        ],
+        roles: [
+          { n: 'Editorial Assistant', g: 'UG', smj: 0, nw: 0 }, { n: 'Copy Editor', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Subeditor', g: 'UG', smj: 0, nw: 0 }, { n: 'Newsletter Editor', g: 'UG', smj: 1, nw: 0 },
+          { n: 'Publication Assistant', g: 'UG', smj: 0, nw: 0 }, { n: 'News Desk Editor', g: 'PG', smj: 0, nw: 0 },
+          { n: 'Assignment Editor', g: 'PG', smj: 0, nw: 0 }, { n: 'Online / Digital Editor', g: 'PG', smj: 1, nw: 0 },
+          { n: 'News Producer', g: 'PG', smj: 1, nw: 0 }, { n: 'Audience Development & Growth Editor', g: 'PG', smj: 1, nw: 1 },
+          { n: 'AI Content & Newsroom Workflow Editor', g: 'PG', smj: 0, nw: 1 }
+        ]
+      },
+      {
+        id: 'F03', cluster: 'C2', name: 'Content Writing & Publishing', jmcFit: 'CORE', openings: 2150, fresherPct: 36,
+        startPay: 3.8, ceilingPay: 26, topHubs: ['Bengaluru', 'Delhi NCR', 'Mumbai', 'Remote India'],
+        employers: ['Zoho', 'Razorpay', 'Penguin Random House India', 'Pepper Content', 'Swiggy', 'Freshworks'],
+        coreSkills: ['Long-Form Writing', 'Blog Writing', 'Web Copy', 'Video Scriptwriting', 'WordPress', 'Content Research', 'Editorial Calendars', 'Grammarly / Style Guides', 'Webflow CMS', 'Content Audits'],
+        bridgeSkills: ['B2B Thought Leadership', 'Conversion Copywriting', 'SaaS Documentation'],
+        adjacent: ['F02', 'F07', 'F09', 'F20'],
+        ladder: [
+          { tier: 1, title: 'Junior Content / Script Writer', exp: '0–1 yr', pay: '₹3.2–5.5 LPA', focus: 'Blogs, YouTube explainer scripts, web landing copy' },
+          { tier: 2, title: 'Senior Content Writer / Editor', exp: '2–4 yrs', pay: '₹6.5–11.5 LPA', focus: 'B2B whitepapers, ghostwriting, content pillar audits' },
+          { tier: 3, title: 'Content Strategist / Editorial Lead', exp: '5–8 yrs', pay: '₹13–21 LPA', focus: 'Multi-channel editorial roadmap, writer pool management' },
+          { tier: 4, title: 'Head of Content / Chief Storyteller', exp: '9+ yrs', pay: '₹22–34+ LPA', focus: 'Brand publishing engine, organic revenue attribution' }
+        ],
+        roles: [
+          { n: 'Content Writer', g: 'UG', smj: 0, nw: 0 }, { n: 'Blog Writer', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Web Content Writer', g: 'UG', smj: 0, nw: 0 }, { n: 'Content Editor', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Scriptwriter', g: 'UG', smj: 0, nw: 0 }, { n: 'Ghostwriter', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Content Researcher', g: 'UG', smj: 0, nw: 0 }, { n: 'Technical Writer', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Documentation Specialist', g: 'UG', smj: 0, nw: 0 }, { n: 'Content Strategist', g: 'PG', smj: 0, nw: 0 },
+          { n: 'Independent Newsletter / Substack Publisher', g: 'PG', smj: 1, nw: 1 }
+        ]
+      },
+      {
+        id: 'F04', cluster: 'C2', name: 'Social Media & Community', jmcFit: 'CORE', openings: 2680, fresherPct: 38,
+        startPay: 4.0, ceilingPay: 28, topHubs: ['Mumbai', 'Delhi NCR', 'Bengaluru', 'Kolkata'],
+        employers: ['Schbang', 'Zomato', 'Nykaa', 'Pocket Aces', 'Glitch', 'Monk Entertainment'],
+        coreSkills: ['Meta Business Suite', 'Instagram Reels', 'YouTube Shorts', 'CapCut', 'Canva', 'Content Calendar Planning', 'Community Management', 'LinkedIn Organic Growth', 'Sprout Social', 'Hootsuite'],
+        bridgeSkills: ['Paid Social Boosting', 'Social Funnel Analytics', 'WhatsApp & Discord Channel Growth'],
+        adjacent: ['F01', 'F08', 'F10', 'F11', 'F14'],
+        ladder: [
+          { tier: 1, title: 'Social Media Executive / Content Creator', exp: '0–1 yr', pay: '₹3.5–5.5 LPA', focus: 'Daily Reels/Shorts, trend-jacking, comment moderation' },
+          { tier: 2, title: 'Social Media Strategist / Community Manager', exp: '2–4 yrs', pay: '₹6.5–12 LPA', focus: 'Multi-platform growth playbooks, KPI dashboards' },
+          { tier: 3, title: 'Platform Growth & Social Lead', exp: '5–8 yrs', pay: '₹14–22 LPA', focus: 'Paid-organic synergy, brand IP formats, crisis ORM' },
+          { tier: 4, title: 'VP Social & Digital Brand Experience', exp: '9+ yrs', pay: '₹24–38+ LPA', focus: 'Full-funnel social commerce & creator brand ecosystem' }
+        ],
+        roles: [
+          { n: 'Social Media Executive', g: 'UG', smj: 1, nw: 0 }, { n: 'Social Media Coordinator', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Social Content Creator', g: 'UG', smj: 1, nw: 0 }, { n: 'Community Manager', g: 'UG', smj: 1, nw: 0 },
+          { n: 'Community Moderator', g: 'UG', smj: 0, nw: 0 }, { n: 'Audience Engagement Executive', g: 'UG', smj: 1, nw: 0 },
+          { n: 'Social Media Analyst', g: 'UG', smj: 0, nw: 0 }, { n: 'Social Media Strategist', g: 'PG', smj: 1, nw: 0 },
+          { n: 'Platform Growth & Community Lead', g: 'PG', smj: 1, nw: 1 }
+        ]
+      },
+      {
+        id: 'F05', cluster: 'C3', name: 'Public Relations & Media Relations', jmcFit: 'CORE', openings: 1120, fresherPct: 31,
+        startPay: 4.0, ceilingPay: 32, topHubs: ['Delhi NCR', 'Mumbai', 'Bengaluru', 'Kolkata'],
+        employers: ['Adfactors PR', 'Edelman India', 'Weber Shandwick', 'Avian WE', 'Genesis BCW', 'Kaizzen'],
+        coreSkills: ['Press Release Writing', 'Media Pitching', 'Journalist Relations', 'Media Monitoring', 'Press Kit Creation', 'Coverage Tracking', 'Meltwater', 'Cision', 'Event Media Desk'],
+        bridgeSkills: ['Share of Voice (SOV) Reporting', 'Crisis PR Playbooks', 'Spokesperson Briefing Books'],
+        adjacent: ['F06', 'F13', 'F17', 'F19'],
+        ladder: [
+          { tier: 1, title: 'PR Account Executive / Media Associate', exp: '0–1 yr', pay: '₹3.5–5.5 LPA', focus: 'Press releases, journalist lists, daily Meltwater digests' },
+          { tier: 2, title: 'Senior Account Executive / Press Officer', exp: '2–4 yrs', pay: '₹6.5–11.5 LPA', focus: 'Tier-1 media pitching, spokesperson prep, SOV decks' },
+          { tier: 3, title: 'PR Account Manager / Group Head', exp: '5–8 yrs', pay: '₹13–23 LPA', focus: 'Client advisory, crisis war-rooms, retainer renewals' },
+          { tier: 4, title: 'Account Director / Practice Head', exp: '9+ yrs', pay: '₹25–42+ LPA', focus: 'National sector practice P&L, C-suite reputation counsel' }
+        ],
+        roles: [
+          { n: 'PR Executive', g: 'UG', smj: 0, nw: 0 }, { n: 'PR Coordinator', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Media Relations Executive', g: 'UG', smj: 0, nw: 0 }, { n: 'Press Officer', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Publicity Executive', g: 'UG', smj: 0, nw: 0 }, { n: 'PR Account Executive', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Media Monitoring Associate', g: 'UG', smj: 0, nw: 0 }, { n: 'PR Account Manager', g: 'PG', smj: 0, nw: 0 }
+        ]
+      },
+      {
+        id: 'F06', cluster: 'C3', name: 'Corporate & Brand Communications', jmcFit: 'CORE', openings: 860, fresherPct: 19,
+        startPay: 5.0, ceilingPay: 40, topHubs: ['Mumbai', 'Delhi NCR', 'Bengaluru', 'Hyderabad'],
+        employers: ['Tata Group', 'Reliance Industries', 'Infosys', 'HDFC Bank', 'Flipkart', 'Deloitte India'],
+        coreSkills: ['Corporate Writing', 'Internal Newsletters', 'Intranet Management', 'Brand Voice Alignment', 'Stakeholder Communication', 'Town-Hall Presentations', 'SharePoint / Poppulo'],
+        bridgeSkills: ['Investor Deck Narratives', 'ESG & Sustainability Reporting', 'Executive Speechwriting', 'Crisis Playbooks'],
+        adjacent: ['F05', 'F03', 'F17', 'F19'],
+        ladder: [
+          { tier: 1, title: 'Corporate / Internal Comms Executive', exp: '0–1 yr', pay: '₹4.5–7.0 LPA', focus: 'Employee newsletters, intranet, town-hall support' },
+          { tier: 2, title: 'Brand / Investor Relations Comms Associate', exp: '2–4 yrs', pay: '₹8.0–15 LPA', focus: 'ESG reports, earnings narratives, CXO LinkedIn voice' },
+          { tier: 3, title: 'Corporate & Crisis Communications Manager', exp: '5–8 yrs', pay: '₹16–28 LPA', focus: 'Change comms, M&A/crisis playbooks, media spokespersons' },
+          { tier: 4, title: 'VP Corporate Comms / Chief Comms Officer', exp: '9+ yrs', pay: '₹32–55+ LPA', focus: 'Board-level reputation, IR & global brand stewardship' }
+        ],
+        roles: [
+          { n: 'Communications Executive', g: 'UG', smj: 0, nw: 0 }, { n: 'Internal Communications Coordinator', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Employee Communications Specialist', g: 'UG', smj: 0, nw: 0 }, { n: 'Brand Communications Executive', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Investor Relations (IR) Comms Associate', g: 'UG', smj: 0, nw: 1 }, { n: 'Executive Communications Associate', g: 'PG', smj: 0, nw: 0 },
+          { n: 'Crisis Communications Coordinator', g: 'PG', smj: 0, nw: 0 }, { n: 'Digital Ethics & AI Governance Comms Officer', g: 'PG', smj: 0, nw: 1 }
+        ]
+      },
+      {
+        id: 'F07', cluster: 'C4', name: 'Advertising, Copy & Creative', jmcFit: 'CORE', openings: 1090, fresherPct: 30,
+        startPay: 4.0, ceilingPay: 36, topHubs: ['Mumbai', 'Delhi NCR', 'Bengaluru', 'Hyderabad'],
+        employers: ['Ogilvy India', 'Lowe Lintas', 'DDB Mudra', 'Talented', 'Leo Burnett', 'McCann India'],
+        coreSkills: ['Ad Copywriting', 'Campaign Ideation', 'Brand Storytelling', 'Creative Briefs', 'Digital Ad Scripts', 'Taglines & Print Ads', 'Client Servicing', 'Pitch Deck Development'],
+        bridgeSkills: ['TVC / DVC Storyboarding', 'Performance Ad Hooks', 'Consumer Insight Mining'],
+        adjacent: ['F03', 'F04', 'F08', 'F11'],
+        ladder: [
+          { tier: 1, title: 'Junior Copywriter / Creative Executive', exp: '0–1 yr', pay: '₹3.5–5.5 LPA', focus: 'Digital ad hooks, festive scripts, social taglines' },
+          { tier: 2, title: 'Senior Copywriter / Account Executive', exp: '2–4 yrs', pay: '₹6.5–12.5 LPA', focus: 'DVC/TVC storyboards, brand voice books, client pitches' },
+          { tier: 3, title: 'Creative Strategist / Associate Creative Director', exp: '5–8 yrs', pay: '₹15–26 LPA', focus: '360° integrated campaigns, creative team supervision' },
+          { tier: 4, title: 'Executive Creative Director (ECD)', exp: '9+ yrs', pay: '₹30–50+ LPA', focus: 'Agency creative reputation, national marquee accounts' }
+        ],
+        roles: [
+          { n: 'Junior Copywriter', g: 'UG', smj: 0, nw: 0 }, { n: 'Advertising Copywriter', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Creative Executive', g: 'UG', smj: 0, nw: 0 }, { n: 'Brand Copywriter', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Advertising Account Executive', g: 'UG', smj: 0, nw: 0 }, { n: 'Campaign Creative Coordinator', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Creative Strategist', g: 'PG', smj: 0, nw: 0 }
+        ]
+      },
+      {
+        id: 'F08', cluster: 'C4', name: 'Digital Marketing & Campaigns', jmcFit: 'ADJACENT', openings: 2450, fresherPct: 33,
+        startPay: 4.2, ceilingPay: 35, topHubs: ['Bengaluru', 'Delhi NCR', 'Mumbai', 'Hyderabad'],
+        employers: ['Amazon India', 'Swiggy', 'CRED', 'upGrad', 'Dentsu India', 'Meesho'],
+        coreSkills: ['Digital Campaign Execution', 'Google Analytics 4 (GA4)', 'Meta Ads Manager', 'Email Marketing (Mailchimp/HubSpot)', 'Landing Page Copy', 'Lead Generation', 'Google Ads', 'Looker Studio'],
+        bridgeSkills: ['Funnel Attribution', 'ROAS / CAC Optimization', 'CRM Lifecycle Automation'],
+        adjacent: ['F04', 'F09', 'F10', 'F16'],
+        ladder: [
+          { tier: 1, title: 'Digital / Content Marketing Executive', exp: '0–1 yr', pay: '₹3.8–6.0 LPA', focus: 'Email flows, Meta/Google ad setups, GA4 weekly sheets' },
+          { tier: 2, title: 'Performance / Growth Marketing Associate', exp: '2–4 yrs', pay: '₹7.5–14 LPA', focus: 'CPL/ROAS optimization, A/B funnel experiments' },
+          { tier: 3, title: 'Digital Growth Manager', exp: '5–8 yrs', pay: '₹16–28 LPA', focus: 'Multi-crore acquisition budgets, lifecycle attribution' },
+          { tier: 4, title: 'Head of Growth / Chief Marketing Officer', exp: '9+ yrs', pay: '₹32–55+ LPA', focus: 'Revenue growth engine, brand + performance P&L' }
+        ],
+        roles: [
+          { n: 'Digital Marketing Executive', g: 'UG', smj: 0, nw: 0 }, { n: 'Content Marketing Executive', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Marketing Campaign Executive', g: 'UG', smj: 0, nw: 0 }, { n: 'Email Marketing Executive', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Marketing Operations Associate', g: 'UG', smj: 0, nw: 0 }, { n: 'Performance Marketing Executive', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Growth Marketing Associate', g: 'UG', smj: 0, nw: 0 }
+        ]
+      },
+      {
+        id: 'F09', cluster: 'C4', name: 'SEO & Organic Discovery', jmcFit: 'ADJACENT', openings: 1180, fresherPct: 30,
+        startPay: 4.0, ceilingPay: 28, topHubs: ['Bengaluru', 'Delhi NCR', 'Mumbai', 'Remote India'],
+        employers: ['Groww', '1mg / Tata Digital', 'MakeMyTrip', 'Forbes Advisor India', 'Cleartrip', 'Infidigit'],
+        coreSkills: ['Keyword Research', 'On-Page SEO', 'Google Search Console', 'SEO Content Briefs', 'Ahrefs / SEMrush', 'Meta Tags & Internal Linking', 'GA4', 'Screaming Frog'],
+        bridgeSkills: ['Generative Engine Optimization (GEO)', 'Schema Markup (JSON-LD)', 'Programmatic SEO'],
+        adjacent: ['F03', 'F02', 'F08', 'F14'],
+        ladder: [
+          { tier: 1, title: 'SEO Executive / SEO Content Writer', exp: '0–1 yr', pay: '₹3.5–5.5 LPA', focus: 'Keyword clusters, on-page briefs, GSC error checks' },
+          { tier: 2, title: 'Organic Search Analyst / Technical SEO', exp: '2–4 yrs', pay: '₹7.0–12.5 LPA', focus: 'Core Web Vitals, schema markup, LLM citation audits' },
+          { tier: 3, title: 'SEO & GEO Strategy Lead', exp: '5–8 yrs', pay: '₹14–23 LPA', focus: 'Programmatic SEO architecture, organic revenue growth' },
+          { tier: 4, title: 'Director of Organic Growth & Discovery', exp: '9+ yrs', pay: '₹24–38+ LPA', focus: 'Search + AI discovery moat across product ecosystems' }
+        ],
+        roles: [
+          { n: 'SEO Executive', g: 'UG', smj: 0, nw: 0 }, { n: 'SEO Content Writer', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Organic Search Analyst', g: 'UG', smj: 0, nw: 0 }, { n: 'Search Marketing Specialist', g: 'UG', smj: 0, nw: 0 },
+          { n: 'SEO Content Strategist', g: 'PG', smj: 0, nw: 0 }, { n: 'AI Search / GEO Specialist', g: 'PG', smj: 0, nw: 1 }
+        ]
+      },
+      {
+        id: 'F10', cluster: 'C2', name: 'Influencer & Creator Partnerships', jmcFit: 'ADJACENT', openings: 940, fresherPct: 35,
+        startPay: 4.0, ceilingPay: 28, topHubs: ['Mumbai', 'Delhi NCR', 'Bengaluru', 'Kolkata'],
+        employers: ['Mamaearth / Honasa', 'Monk Entertainment', 'Qoruz', 'One Digital Entertainment', 'boAt', 'Myntra'],
+        coreSkills: ['Influencer Scouting', 'Creator Outreach & Negotiation', 'UGC Brief Writing', 'Deliverable Tracking', 'Instagram / YouTube Creator Vetting', 'Campaign Coordination', 'Modash / Qoruz / Kofluence'],
+        bridgeSkills: ['Whitelisting Paid UGC', 'Creator Contracts & Usage Rights', 'Affiliate & EMV ROI Modeling'],
+        adjacent: ['F04', 'F08', 'F13', 'F11'],
+        ladder: [
+          { tier: 1, title: 'Influencer Outreach / UGC Coordinator', exp: '0–1 yr', pay: '₹3.5–5.8 LPA', focus: 'Nano/micro creator vetting, seeding, deliverable SLAs' },
+          { tier: 2, title: 'Creator Partnerships Associate', exp: '2–4 yrs', pay: '₹7.0–13 LPA', focus: 'Retainer negotiations, vernacular creator campaigns, EMV' },
+          { tier: 3, title: 'Creator Economy & Branded Content Manager', exp: '5–8 yrs', pay: '₹14–22 LPA', focus: 'Paid UGC whitelisting, IP co-creation, ₹1Cr+ budgets' },
+          { tier: 4, title: 'Head of Creator Partnerships & Talent', exp: '9+ yrs', pay: '₹24–38+ LPA', focus: 'National creator network & commerce monetization' }
+        ],
+        roles: [
+          { n: 'Influencer Marketing Executive', g: 'UG', smj: 0, nw: 0 }, { n: 'Creator Partnerships Associate', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Creator Talent Coordinator', g: 'UG', smj: 0, nw: 0 }, { n: 'Influencer Outreach Executive', g: 'UG', smj: 0, nw: 0 },
+          { n: 'UGC Campaign Coordinator', g: 'UG', smj: 0, nw: 0 }, { n: 'Creator Community Manager', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Creator Economy & Branded Content Manager', g: 'PG', smj: 0, nw: 1 }
+        ]
+      },
+      {
+        id: 'F11', cluster: 'C5', name: 'Video, Visual & Multimedia Production', jmcFit: 'CORE', openings: 1380, fresherPct: 32,
+        startPay: 3.8, ceilingPay: 30, topHubs: ['Mumbai', 'Delhi NCR', 'Hyderabad', 'Chennai'],
+        employers: ['JioHotstar', 'Netflix India (Partner Studios)', 'TVF', 'Curly Tales', 'Brut India', 'Prime Video Studios'],
+        coreSkills: ['Adobe Premiere Pro', 'DaVinci Resolve', 'CapCut / Mobile Editing', 'DSLR / Mirrorless Cinematography', 'Lighting & Sound Setup', 'Color Grading', 'After Effects Motion Graphics', 'Photojournalism / Lightroom'],
+        bridgeSkills: ['OTT Delivery Specs & Metadata', 'Multi-Cam Studio Production', 'Thumbnail & Visual Packaging'],
+        adjacent: ['F01', 'F04', 'F12', 'F15'],
+        ladder: [
+          { tier: 1, title: 'Junior Video Editor / Short-Form Creator', exp: '0–1 yr', pay: '₹3.2–5.5 LPA', focus: 'Reels/YouTube edits, studio shoot assist, rough cuts' },
+          { tier: 2, title: 'Video Producer / OTT Content Ops Associate', exp: '2–4 yrs', pay: '₹6.5–12 LPA', focus: 'Multi-cam shoots, motion graphics, OTT QC & metadata' },
+          { tier: 3, title: 'Senior Video Producer / Post-Production Lead', exp: '5–8 yrs', pay: '₹14–23 LPA', focus: 'Show packaging, documentary direction, studio crews' },
+          { tier: 4, title: 'Executive Producer / Head of Video Studio', exp: '9+ yrs', pay: '₹25–42+ LPA', focus: 'Original slate commissioning, OTT & brand studio P&L' }
+        ],
+        roles: [
+          { n: 'Video Editor', g: 'UG', smj: 0, nw: 0 }, { n: 'Videographer', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Video Producer', g: 'UG', smj: 1, nw: 0 }, { n: 'Short Form Video Creator', g: 'UG', smj: 1, nw: 0 },
+          { n: 'Motion Graphics Designer', g: 'UG', smj: 0, nw: 0 }, { n: 'Production Assistant', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Photojournalist', g: 'UG', smj: 0, nw: 0 }, { n: 'OTT Content Operations Associate', g: 'UG', smj: 0, nw: 1 },
+          { n: 'AR/VR & Immersive Media Creator', g: 'PG', smj: 0, nw: 1 }
+        ]
+      },
+      {
+        id: 'F12', cluster: 'C5', name: 'Broadcast, Podcast & Audio', jmcFit: 'CORE', openings: 520, fresherPct: 26,
+        startPay: 3.5, ceilingPay: 26, topHubs: ['Mumbai', 'Delhi NCR', 'Bengaluru', 'Chennai'],
+        employers: ['Spotify India', 'IVM Podcasts', 'Pocket FM', 'Radio Mirchi', 'Red FM', 'All India Radio / Prasar Bharati'],
+        coreSkills: ['Audio Editing (Audition / Audacity)', 'Podcast Scripting & Show Notes', 'Voiceover & Anchoring', 'Guest Research & Booking', 'Studio Recording', 'Bulletin Rundowns', 'Descript / Riverside.fm'],
+        bridgeSkills: ['RSS Distribution (Spotify/Apple)', 'Video-Podcast Repurposing', 'PCR / Broadcast Operations'],
+        adjacent: ['F01', 'F11', 'F03', 'F15'],
+        ladder: [
+          { tier: 1, title: 'Broadcast Assistant / Junior Audio Editor', exp: '0–1 yr', pay: '₹3.0–4.8 LPA', focus: 'Guest booking, dialogue cleanup, show notes & clips' },
+          { tier: 2, title: 'Podcast Producer / Presenter / Anchor', exp: '2–4 yrs', pay: '₹5.8–11 LPA', focus: 'End-to-end episode production, video-podcast repurposing' },
+          { tier: 3, title: 'Senior Audio / Branded Podcast Lead', exp: '5–8 yrs', pay: '₹12–20 LPA', focus: 'Network show slates, audio-OTT narrative series' },
+          { tier: 4, title: 'Executive Broadcast / Audio Network Head', exp: '9+ yrs', pay: '₹22–34+ LPA', focus: 'Audio monetization, national IP & licensing' }
+        ],
+        roles: [
+          { n: 'Radio Producer', g: 'UG', smj: 0, nw: 0 }, { n: 'Podcast Producer', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Audio Editor', g: 'UG', smj: 0, nw: 0 }, { n: 'Broadcast Assistant', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Presenter / Anchor', g: 'UG', smj: 0, nw: 0 }, { n: 'Broadcast Researcher', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Branded Audio & Podcast Growth Producer', g: 'PG', smj: 0, nw: 1 }
+        ]
+      },
+      {
+        id: 'F13', cluster: 'C5', name: 'Events & Experiential Communication', jmcFit: 'ADJACENT', openings: 740, fresherPct: 34,
+        startPay: 3.6, ceilingPay: 28, topHubs: ['Mumbai', 'Delhi NCR', 'Bengaluru', 'Kolkata'],
+        employers: ['BookMyShow Live', 'Wizcraft', 'OML (Only Much Louder)', 'Teamwork Arts', 'ET Edge', 'Percept'],
+        coreSkills: ['Event Logistics & Run-of-Show', 'Vendor Coordination', 'Sponsor Pitch Decks', 'On-Ground Brand Activations', 'Event Promotion & PR', 'Audience Registration'],
+        bridgeSkills: ['Budget Reconciliation', 'Experiential ROI Reporting', 'VIP & Speaker Hospitality'],
+        adjacent: ['F05', 'F10', 'F04', 'F07'],
+        ladder: [
+          { tier: 1, title: 'Event Coordinator / Comms Executive', exp: '0–1 yr', pay: '₹3.2–5.0 LPA', focus: 'Run-of-show sheets, press lounges, live social coverage' },
+          { tier: 2, title: 'Experiential Marketing / Sponsorship Exec', exp: '2–4 yrs', pay: '₹6.0–11 LPA', focus: 'Sponsor pitches, festival programming, vendor SLAs' },
+          { tier: 3, title: 'Experiential & Live IP Producer', exp: '5–8 yrs', pay: '₹13–22 LPA', focus: 'Multi-city concerts, conclaves, full event budgets' },
+          { tier: 4, title: 'VP Live Events & Experiential IP', exp: '9+ yrs', pay: '₹24–38+ LPA', focus: 'Flagship festival IPs, corporate sponsorship revenue' }
+        ],
+        roles: [
+          { n: 'Event Coordinator', g: 'UG', smj: 0, nw: 0 }, { n: 'Event Communications Executive', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Experiential Marketing Executive', g: 'UG', smj: 0, nw: 0 }, { n: 'Event PR Associate', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Sponsorship Coordinator', g: 'UG', smj: 0, nw: 0 }, { n: 'Festival Programme Coordinator', g: 'UG', smj: 0, nw: 0 }
+        ]
+      },
+      {
+        id: 'F14', cluster: 'C6', name: 'Media, Audience & Market Research', jmcFit: 'ADJACENT', openings: 690, fresherPct: 22,
+        startPay: 4.8, ceilingPay: 34, topHubs: ['Mumbai', 'Bengaluru', 'Delhi NCR', 'Pune'],
+        employers: ['Ormax Media', 'Kantar India', 'Nielsen / BARC', 'Ipsos', 'Sprinklr', 'GroupM Insights'],
+        coreSkills: ['Social Listening', 'Audience Sentiment Analysis', 'Survey Design (Qualtrics/Google Forms)', 'Excel Pivot Tables', 'Secondary Desk Research', 'Qualitative Coding', 'GA4 & Looker Studio'],
+        bridgeSkills: ['Brandwatch / Talkwalker / Sprinklr', 'BARC / Comscore Media Metrics', 'SQL / Python Basics'],
+        adjacent: ['F04', 'F08', 'F09', 'F16', 'F18'],
+        ladder: [
+          { tier: 1, title: 'Media Research / Social Listening Assistant', exp: '0–1 yr', pay: '₹4.2–6.5 LPA', focus: 'Sentiment tagging, survey fielding, Excel insight charts' },
+          { tier: 2, title: 'Audience Insights / Content Perf Analyst', exp: '2–4 yrs', pay: '₹8.0–14 LPA', focus: 'BARC/Comscore diagnostics, Looker dashboards, SOV' },
+          { tier: 3, title: 'Senior Consumer & Media Insights Manager', exp: '5–8 yrs', pay: '₹16–26 LPA', focus: 'OTT/brand testing studies, SQL audience segmentation' },
+          { tier: 4, title: 'Head of Audience Intelligence & Research', exp: '9+ yrs', pay: '₹28–44+ LPA', focus: 'Enterprise audience strategy & programming science' }
+        ],
+        roles: [
+          { n: 'Media Research Assistant', g: 'UG', smj: 0, nw: 0 }, { n: 'Market Research Associate', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Social Listening Analyst', g: 'UG', smj: 1, nw: 0 }, { n: 'Content Performance Analyst', g: 'UG', smj: 1, nw: 0 },
+          { n: 'Survey Research Assistant', g: 'UG', smj: 0, nw: 0 }, { n: 'Audience Insights Analyst', g: 'PG', smj: 1, nw: 0 }
+        ]
+      },
+      {
+        id: 'F15', cluster: 'C6', name: 'Language, Translation & Localization', jmcFit: 'ADJACENT', openings: 560, fresherPct: 30,
+        startPay: 3.6, ceilingPay: 22, topHubs: ['Kolkata', 'Chennai', 'Hyderabad', 'Remote India'],
+        employers: ['Hoichoi', 'ZEE5', 'IYUNO / Deluxe India', 'BBC News Indian Languages', 'ShareChat', 'Dailyhunt'],
+        coreSkills: ['English-Bengali / Hindi Translation', 'Subtitling & Time-Coding', 'Vernacular Copy Editing', 'Proofreading', 'Audio Transcription', 'Cultural Adaptation'],
+        bridgeSkills: ['Subtitle Edit / Aegisub', 'CAT Tools (Smartcat / Trados)', 'OTT Localization QA'],
+        adjacent: ['F02', 'F03', 'F11', 'F12'],
+        ladder: [
+          { tier: 1, title: 'Translator / Subtitling & Transcription Exec', exp: '0–1 yr', pay: '₹3.0–4.8 LPA', focus: 'SRT time-coding, bilingual news adaptation, QA checks' },
+          { tier: 2, title: 'Localization Coordinator / Language Editor', exp: '2–4 yrs', pay: '₹5.5–9.5 LPA', focus: 'OTT subtitle QC, CAT glossaries, vernacular style' },
+          { tier: 3, title: 'Multilingual Localization Manager', exp: '5–8 yrs', pay: '₹11–18 LPA', focus: 'Multi-language OTT pipelines, freelance vendor pools' },
+          { tier: 4, title: 'Head of Regional Content & Localization', exp: '9+ yrs', pay: '₹20–30+ LPA', focus: 'Pan-India vernacular expansion & AI dubbing QA' }
+        ],
+        roles: [
+          { n: 'Bengali-English Translator', g: 'UG', smj: 0, nw: 0 }, { n: 'Subtitling Specialist', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Localization Coordinator', g: 'UG', smj: 0, nw: 0 }, { n: 'Transcription Editor', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Language Editor', g: 'UG', smj: 0, nw: 0 }, { n: 'Editorial Proofreader', g: 'UG', smj: 0, nw: 0 }
+        ]
+      },
+      {
+        id: 'F16', cluster: 'C4', name: 'Media Planning & Advertising Operations', jmcFit: 'ADJACENT', openings: 890, fresherPct: 25,
+        startPay: 4.6, ceilingPay: 36, topHubs: ['Mumbai', 'Bengaluru', 'Delhi NCR', 'Chennai'],
+        employers: ['GroupM (Mindshare/Wavemaker)', 'Publicis Media', 'IPG Mediabrands', 'JioStar Ad Sales', 'InMobi', 'The Trade Desk'],
+        coreSkills: ['Campaign Trafficking', 'Ad Tag QA', 'Media Plan Excel Modeling', 'CPM / CPC / Reach-Frequency Math', 'Pacing & Delivery Checks', 'UTM Tagging', 'Google Ad Manager (GAM)'],
+        bridgeSkills: ['DV360 / Programmatic Buying', 'CM360', 'Viewability & Brand Safety (IAS/DV)'],
+        adjacent: ['F08', 'F14', 'F09', 'F07'],
+        ladder: [
+          { tier: 1, title: 'AdOps Associate / Media Planning Assistant', exp: '0–1 yr', pay: '₹4.2–6.5 LPA', focus: 'GAM trafficking, tag QA, pacing checks, CPM Excel' },
+          { tier: 2, title: 'Media Buying / Programmatic Executive', exp: '2–4 yrs', pay: '₹7.5–14 LPA', focus: 'DV360/CM360 buys, IAS/DV brand safety, media-mix' },
+          { tier: 3, title: 'Programmatic & AdOps Manager', exp: '5–8 yrs', pay: '₹16–28 LPA', focus: 'Yield optimization, multi-crore TV/CTV/digital buys' },
+          { tier: 4, title: 'VP Media Planning / AdTech Director', exp: '9+ yrs', pay: '₹30–48+ LPA', focus: 'Holding-group investment & programmatic strategy' }
+        ],
+        roles: [
+          { n: 'Media Planning Assistant', g: 'UG', smj: 0, nw: 0 }, { n: 'Media Buying Executive', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Ad Operations Associate', g: 'UG', smj: 0, nw: 0 }, { n: 'Campaign Trafficking Coordinator', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Advertising Operations Analyst', g: 'UG', smj: 0, nw: 0 }
+        ]
+      },
+      {
+        id: 'F17', cluster: 'C3', name: 'NGO, Development & Advocacy', jmcFit: 'ADJACENT', openings: 460, fresherPct: 24,
+        startPay: 4.2, ceilingPay: 26, topHubs: ['Delhi NCR', 'Kolkata', 'Mumbai', 'Bengaluru'],
+        employers: ['UNICEF India', 'Pratham', 'CRY', 'Azim Premji Foundation', 'Teach For India', 'WWF India'],
+        coreSkills: ['Impact Storytelling', 'Field Documentation', 'Donor Newsletters', 'Social Impact Campaigns', 'Community Outreach', 'Annual Report Writing'],
+        bridgeSkills: ['Grant & Proposal Comms', 'IEC Material Design', 'CSR Partner Reporting'],
+        adjacent: ['F01', 'F05', 'F06', 'F19'],
+        ladder: [
+          { tier: 1, title: 'NGO / Fundraising Comms Associate', exp: '0–1 yr', pay: '₹3.8–5.8 LPA', focus: 'Grassroots field stories, donor newsletters, IEC kits' },
+          { tier: 2, title: 'Development Communications Officer', exp: '2–4 yrs', pay: '₹6.5–11.5 LPA', focus: 'Bilingual behavior-change campaigns, CSR impact decks' },
+          { tier: 3, title: 'Advocacy & Impact Comms Manager', exp: '5–8 yrs', pay: '₹13–21 LPA', focus: 'National coalition campaigns, multilateral donor media' },
+          { tier: 4, title: 'Director of External Affairs & Advocacy', exp: '9+ yrs', pay: '₹22–35+ LPA', focus: 'Global philanthropy comms, policy & UN partnerships' }
+        ],
+        roles: [
+          { n: 'NGO Communications Associate', g: 'UG', smj: 0, nw: 0 }, { n: 'Development Communications Officer', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Advocacy Communications Associate', g: 'UG', smj: 0, nw: 0 }, { n: 'Community Outreach Coordinator', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Fundraising Communications Associate', g: 'UG', smj: 0, nw: 0 }
+        ]
+      },
+      {
+        id: 'F18', cluster: 'C6', name: 'Academic Media Research & Teaching', jmcFit: 'ADJACENT', openings: 290, fresherPct: 12,
+        startPay: 4.5, ceilingPay: 24, topHubs: ['Delhi NCR', 'Kolkata', 'Pune', 'Bengaluru'],
+        employers: ['University of Calcutta / DU', 'IIMC', 'SIMC Pune', 'MICA Ahmedabad', 'Jadavpur University', 'Manipal MIC'],
+        coreSkills: ['Literature Reviews', 'Qualitative Content Analysis', 'APA / MLA Citation', 'Media Theory & Pedagogy', 'Academic Editing', 'Classroom Facilitation'],
+        bridgeSkills: ['UGC-NET Qualification', 'SPSS / NVivo Coding', 'Peer-Reviewed Journal Publishing'],
+        adjacent: ['F14', 'F02', 'F19', 'F17'],
+        ladder: [
+          { tier: 1, title: 'Media Studies Research Assistant', exp: '0–1 yr', pay: '₹3.5–5.5 LPA', focus: 'Literature synthesis, NVivo coding, UG lab support' },
+          { tier: 2, title: 'Teaching Assistant / Research Associate (PG)', exp: '2–4 yrs', pay: '₹6.0–10 LPA', focus: 'ICSSR/UGC projects, syllabus design, journal editing' },
+          { tier: 3, title: 'Assistant Professor / Lecturer (UGC-NET/PhD)', exp: '4–8 yrs', pay: '₹9.5–16 LPA', focus: 'UG/PG lectures, thesis supervision, funded grants' },
+          { tier: 4, title: 'Professor / Dean of Media Studies', exp: '10+ yrs', pay: '₹18–30+ LPA', focus: 'Department leadership, NEP curriculum & doctoral boards' }
+        ],
+        roles: [
+          { n: 'Media Studies Research Assistant', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Communication Teaching Assistant', g: 'PG', smj: 0, nw: 0 },
+          { n: 'Media Research Associate', g: 'NET', smj: 0, nw: 0 },
+          { n: 'Academic Content Editor', g: 'PG', smj: 0, nw: 0 },
+          { n: 'Communication Studies Lecturer', g: 'NET', smj: 0, nw: 0 }
+        ]
+      },
+      {
+        id: 'F19', cluster: 'C3', name: 'Public Affairs & Policy Communication', jmcFit: 'ADJACENT', openings: 410, fresherPct: 18,
+        startPay: 5.0, ceilingPay: 36, topHubs: ['Delhi NCR', 'Mumbai', 'Bengaluru', 'Hyderabad'],
+        employers: ['ORF (Observer Research Foundation)', 'PRS Legislative Research', 'APCO Worldwide', 'I-PAC', 'NASSCOM', 'Chase India'],
+        coreSkills: ['Policy Brief Writing', 'Parliamentary / Regulatory Tracking', 'Stakeholder Mapping', 'Op-Ed Drafting', 'Public Campaign Messaging', 'Political Social Media'],
+        bridgeSkills: ['Regulatory Advocacy Comms', 'Government Consultation Submissions', 'Constituency Digital War-Room'],
+        adjacent: ['F05', 'F06', 'F01', 'F17'],
+        ladder: [
+          { tier: 1, title: 'Policy / Public Affairs Assistant', exp: '0–1 yr', pay: '₹4.5–6.8 LPA', focus: 'Legislative tracking memos, op-ed drafts, roundtables' },
+          { tier: 2, title: 'Political / Public Affairs Associate', exp: '2–4 yrs', pay: '₹8.0–14.5 LPA', focus: 'Consultation submissions, multilingual civic campaigns' },
+          { tier: 3, title: 'Public Policy & Regulatory Comms Lead', exp: '5–8 yrs', pay: '₹16–28 LPA', focus: 'Tech/telecom/ESG government relations & coalition work' },
+          { tier: 4, title: 'VP Public Policy & Government Affairs', exp: '9+ yrs', pay: '₹32–52+ LPA', focus: 'Ministry-level advocacy & enterprise regulatory strategy' }
+        ],
+        roles: [
+          { n: 'Public Affairs Associate', g: 'UG', smj: 0, nw: 0 }, { n: 'Policy Communications Assistant', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Political Communications Executive', g: 'UG', smj: 0, nw: 0 }, { n: 'Government Relations Assistant', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Campaign Communications Assistant', g: 'UG', smj: 0, nw: 0 }
+        ]
+      },
+      {
+        id: 'F20', cluster: 'C6', name: 'UX, Product & Technical Content', jmcFit: 'ADJACENT', openings: 760, fresherPct: 20,
+        startPay: 5.5, ceilingPay: 42, topHubs: ['Bengaluru', 'Mumbai', 'Delhi NCR', 'Pune'],
+        employers: ['PhonePe', 'Razorpay', 'Swiggy', 'Atlassian India', 'Google India', 'Microsoft India'],
+        coreSkills: ['UI Microcopy', 'Plain-Language Editing', 'Figma Basics', 'User Flows & Error Messages', 'Help Center / Knowledge Base Writing', 'Content Style Guides', 'Zendesk / Confluence'],
+        bridgeSkills: ['Chatbot / LLM Conversation Flows', 'Prompt & Guardrail Writing', 'Figma Content Design Systems'],
+        adjacent: ['F03', 'F09', 'F07', 'F14'],
+        ladder: [
+          { tier: 1, title: 'Knowledge Base / Junior UX Writer', exp: '0–1 yr', pay: '₹5.0–7.8 LPA', focus: 'Help-center IA, onboarding microcopy, error messages' },
+          { tier: 2, title: 'Content Designer / UX Writer', exp: '2–4 yrs', pay: '₹10–18 LPA', focus: 'Figma product flows, usability testing, voice/tone systems' },
+          { tier: 3, title: 'Staff Content / Conversation Designer', exp: '5–8 yrs', pay: '₹20–34 LPA', focus: 'LLM agent guardrails, cross-product design systems' },
+          { tier: 4, title: 'Director of Content Design & Product Voice', exp: '9+ yrs', pay: '₹36–58+ LPA', focus: 'Org-wide product language & conversational AI UX' }
+        ],
+        roles: [
+          { n: 'UX Writer', g: 'UG', smj: 0, nw: 0 }, { n: 'Content Designer', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Product Content Associate', g: 'UG', smj: 0, nw: 0 }, { n: 'Knowledge Base Writer', g: 'UG', smj: 0, nw: 0 },
+          { n: 'Conversation Designer (AI / Voice)', g: 'PG', smj: 0, nw: 0 }
+        ]
+      }
+    ];
+
+    const CLUSTER_MAP = Object.fromEntries(CLUSTERS.map(c => [c.id, c]));
+    const FAMILY_MAP = Object.fromEntries(FAMILIES.map(f => [f.id, f]));
+    const TOTAL_ROLES = FAMILIES.reduce((sum, f) => sum + f.roles.length, 0);
+
+    /* =========================================================================
+       2. INDIAN LOCATIONS & EXPERIENCE BANDS (OPPORTUNITY RADAR)
+       ========================================================================= */
+    const LOCATIONS = [
+      { id: 'Mumbai', label: 'Mumbai', tag: 'Ad, OTT, PR & Brand HQ', openings: 4620, payMult: 1.15, fresherShare: 26, topFams: ['F04','F07','F11','F05','F10','F16'] },
+      { id: 'Delhi NCR', label: 'Delhi NCR', tag: 'News, Policy, PR & Digital', openings: 4380, payMult: 1.12, fresherShare: 28, topFams: ['F01','F02','F05','F19','F08','F17'] },
+      { id: 'Bengaluru', label: 'Bengaluru', tag: 'Tech Content, UX, SEO & Growth', openings: 3690, payMult: 1.18, fresherShare: 24, topFams: ['F08','F03','F20','F09','F14','F16'] },
+      { id: 'Kolkata', label: 'Kolkata', tag: 'Vernacular, Print, Agencies & NGO', openings: 1420, payMult: 0.85, fresherShare: 34, topFams: ['F01','F15','F04','F03','F17','F18'] },
+      { id: 'Hyderabad', label: 'Hyderabad', tag: 'OTT, Digital Studios & Corp Comms', openings: 1310, payMult: 1.00, fresherShare: 29, topFams: ['F11','F08','F03','F06','F15','F07'] },
+      { id: 'Chennai', label: 'Chennai', tag: 'Broadcast, Print, SaaS & Loc', openings: 1040, payMult: 0.96, fresherShare: 27, topFams: ['F01','F11','F12','F15','F03','F09'] },
+      { id: 'Pune', label: 'Pune', tag: 'SIMC Ecosystem, SaaS & Research', openings: 890, payMult: 0.98, fresherShare: 28, topFams: ['F03','F08','F14','F20','F18','F04'] },
+      { id: 'Remote India', label: 'Remote India', tag: 'Global Writers, SEO, UGC & Loc', openings: 1100, payMult: 1.05, fresherShare: 31, topFams: ['F03','F09','F15','F04','F10','F20'] }
+    ];
+
+    const EXP_BANDS = [
+      { id: 'Fresher (0-1 yr)', short: 'Fresher (0–1 yr)', pct: 27, color: '#10b981' },
+      { id: 'Early Career (1-3 yrs)', short: 'Early (1–3 yrs)', pct: 35, color: '#06b6d4' },
+      { id: 'Mid-Level (3-6 yrs)', short: 'Mid (3–6 yrs)', pct: 23, color: '#8b5cf6' },
+      { id: 'Senior (6-10 yrs)', short: 'Senior (6–10 yrs)', pct: 10, color: '#f59e0b' },
+      { id: 'Leadership (10+ yrs)', short: 'Lead (10+ yrs)', pct: 5, color: '#ec4899' }
+    ];
+
+    /* =========================================================================
+       3. UPGRADE 4: 60 STRUCTURED INDIAN JDs (3 TIERS × ALL 20 FAMILIES)
+       ========================================================================= */
+    const JD_WORK_MODES = {
+      F01: ['On-site', 'Hybrid', 'On-site'], F02: ['Hybrid', 'Hybrid', 'Hybrid'],
+      F03: ['Remote', 'Hybrid', 'Remote'], F04: ['Hybrid', 'Hybrid', 'Hybrid'],
+      F05: ['On-site', 'Hybrid', 'Hybrid'], F06: ['Hybrid', 'Hybrid', 'Hybrid'],
+      F07: ['On-site', 'Hybrid', 'Hybrid'], F08: ['Hybrid', 'Hybrid', 'Remote'],
+      F09: ['Remote', 'Hybrid', 'Remote'], F10: ['Hybrid', 'Remote', 'Hybrid'],
+      F11: ['On-site', 'On-site', 'Hybrid'], F12: ['On-site', 'Hybrid', 'Hybrid'],
+      F13: ['On-site', 'On-site', 'On-site'], F14: ['Hybrid', 'Hybrid', 'Remote'],
+      F15: ['Remote', 'Remote', 'Hybrid'], F16: ['Hybrid', 'Hybrid', 'Hybrid'],
+      F17: ['Hybrid', 'On-site', 'Hybrid'], F18: ['On-site', 'On-site', 'On-site'],
+      F19: ['On-site', 'Hybrid', 'Hybrid'], F20: ['Hybrid', 'Remote', 'Hybrid']
+    };
+
+    const JD_BENCHMARK = (() => {
+      const list = [];
+      FAMILIES.forEach((fam, fIdx) => {
+        const tiers = [
+          {
+            key: 'Fresher (0-1 yr)', code: 'FR', minExp: 0, maxExp: 1,
+            role: fam.roles[0].n,
+            gate: fam.id === 'F18' ? 'UG' : 'UG',
+            payMin: fam.startPay, payMax: +(fam.startPay + 1.8).toFixed(1),
+            city: fam.topHubs[fIdx % fam.topHubs.length],
+            employer: fam.employers[0],
+            req: fam.coreSkills.slice(0, 4),
+            pref: [fam.coreSkills[4] || 'Canva', fam.bridgeSkills[0]]
+          },
+          {
+            key: 'Early Career (1-3 yrs)', code: 'EC', minExp: 1.5, maxExp: 3.5,
+            role: (fam.roles[Math.min(2, fam.roles.length - 1)]).n,
+            gate: fam.id === 'F18' ? 'PG' : 'UG',
+            payMin: +(fam.startPay * 1.7).toFixed(1), payMax: +(fam.startPay * 2.6).toFixed(1),
+            city: fam.topHubs[(fIdx + 1) % fam.topHubs.length],
+            employer: fam.employers[1] || fam.employers[0],
+            req: fam.coreSkills.slice(1, 5),
+            pref: fam.bridgeSkills.slice(0, 2)
+          },
+          {
+            key: 'Mid-Level (3-6 yrs)', code: 'MD', minExp: 3.5, maxExp: 6.5,
+            role: fam.roles[fam.roles.length - 1].n,
+            gate: fam.id === 'F18' ? 'NET' : 'PG',
+            payMin: +(fam.ceilingPay * 0.45).toFixed(1), payMax: +(fam.ceilingPay * 0.72).toFixed(1),
+            city: fam.topHubs[(fIdx + 2) % fam.topHubs.length],
+            employer: fam.employers[2] || fam.employers[0],
+            req: [...fam.coreSkills.slice(0, 3), fam.bridgeSkills[0]],
+            pref: fam.bridgeSkills.slice(1, 3)
+          }
+        ];
+        tiers.forEach((t, tIdx) => {
+          list.push({
+            id: `JD-${fam.id}-${t.code}`,
+            familyId: fam.id,
+            familyName: fam.name,
+            clusterId: fam.cluster,
+            title: t.role,
+            expBand: t.key,
+            minExp: t.minExp,
+            maxExp: t.maxExp,
+            gate: t.gate, // 'UG', 'PG', 'NET'
+            workMode: (JD_WORK_MODES[fam.id] || ['Hybrid','Hybrid','Hybrid'])[tIdx],
+            city: t.city,
+            employer: t.employer,
+            payLabel: `₹${t.payMin}–${t.payMax} LPA`,
+            reqSkills: t.req,
+            prefSkills: t.pref.filter(Boolean),
+            portfolioReq: true
+          });
+        });
+      });
+      return list;
+    })();
+
+    /* =========================================================================
+       4. UPGRADE 2: ANONYMIZED CV BLUEPRINTS (ALL 20 FAMILIES × 2 TIERS)
+       ========================================================================= */
+    const FAMILY_CV_BLUEPRINTS = {
+      F01: {
+        fresher: { id: 'CAND_001', role: 'News Reporter / MoJo Trainee', deg: 'UG', degLabel: 'BA Media Studies', college: 'XIC, Mumbai', city: 'Mumbai', exp: 0.0, employer: '[HyperlocalMedia_E - Civic Newsroom]', ugcNet: false,
+          bullets: ['Produced 12 vertical mobile journalism (MoJo) reels covering civic infrastructure with 28% avg completion rate', 'Verified 31+ viral social claims using reverse image search & geolocation, cutting desk fact-check turnaround by 39%'],
+          portfolio: ['Published digital bylines portfolio', 'Fact-check & OSINT verification log'], skills: ['Digital Storytelling', 'News Reporting', 'WordPress CMS', 'Mobile Journalism (MoJo)', 'Short-Form News Reels', 'Fact-Checking'] },
+        mid: { id: 'CAND_006', role: 'Broadcast & Data Reporter', deg: 'UG', degLabel: 'BA (Hons) English', college: 'Presidency University, Kolkata', city: 'Kolkata', exp: 5.5, employer: '[RegionalDaily_B - Kolkata English Daily]', ugcNet: false,
+          bullets: ['Filed 19+ breaking news reports and explainer series generating 73K+ organic monthly pageviews', 'Co-authored a 4-part data-driven feature series using Flourish charts and public municipal RTI records'],
+          portfolio: ['National bylines & TV clip reel', 'Flourish data story & RTI archive'], skills: ['AP Style', 'Mobile Journalism (MoJo)', 'Flourish', 'RTI Filings', 'Datawrapper', 'Chartbeat', 'OSINT'] }
+      },
+      F02: {
+        fresher: { id: 'CAND_008', role: 'Editorial Assistant / Trainee Sub-Editor', deg: 'PG', degLabel: 'MA English', college: 'Scottish Church College, Kolkata', city: 'Kolkata', exp: 0.4, employer: '[NationalDesk_A - Metro English Newspaper]', ugcNet: false,
+          bullets: ['Subedited 48+ daily news copies under tight print/digital deadlines with zero factual corrections', 'Implemented a human-in-the-loop AI editorial checklist for rapid draft summarization and citation QA'],
+          portfolio: ['Before/after copy-edit & headline docket', 'Editorial desk style audit sample'], skills: ['Subediting', 'Copy Editing', 'Newsletter Production', 'Fact Verification', 'Proofreading', 'CMS Publishing'] },
+        mid: { id: 'CAND_012', role: 'AI Content & Newsroom Workflow Editor', deg: 'UG', degLabel: 'BA Communicative English', college: 'Christ University, Bengaluru', city: 'Bengaluru', exp: 3.8, employer: '[NewsletterCo_C - Daily Briefing Media]', ugcNet: false,
+          bullets: ['Grew daily morning briefing newsletter open rate from 24% to 53% across 214K subscribers via A/B headline tests', 'Directed homepage curation & Google Discover optimization alongside HITL AI editorial governance'],
+          portfolio: ['Live flagship newsletter archive', 'Newsroom AI editorial QA playbook'], skills: ['Subediting', 'Google Discover SEO', 'HITL AI Editorial QA', 'Parse.ly', 'Chartbeat', 'Newsletter Production'] }
+      },
+      F03: {
+        fresher: { id: 'CAND_014', role: 'Junior Content & Script Writer', deg: 'UG', degLabel: 'BA Communicative English', college: 'Jadavpur University, Kolkata', city: 'Kolkata', exp: 0.7, employer: '[ContentAgency_A - B2B Editorial Studio]', ugcNet: false,
+          bullets: ['Scripted 67 YouTube explainer videos averaging 51% audience retention for a consumer finance channel', 'Ghostwrote LinkedIn thought-leadership articles for 3 startup founders growing impressions by 60%'],
+          portfolio: ['Published B2B articles & whitepapers', 'YouTube & explainer script dossier'], skills: ['Long-Form Writing', 'Video Scriptwriting', 'WordPress', 'Webflow CMS', 'Content Audits', 'Notion'] },
+        mid: { id: 'CAND_018', role: 'Technical Writer & Content Strategist', deg: 'UG', degLabel: 'BA (Hons) English', college: 'University of Mumbai', city: 'Mumbai', exp: 4.9, employer: '[PublishingHouse_D - Trade & Digital Imprint]', ugcNet: false,
+          bullets: ['Built a 90-day content pillar roadmap and style guide adopted by a 6-writer freelance editorial pool', 'Owned B2B thought-leadership, executive ghostwriting, and conversion copy across SaaS landing funnels'],
+          portfolio: ['B2B content strategy roadmap', 'Published whitepaper & documentation links'], skills: ['Content Strategy', 'Technical Writing', 'B2B Thought Leadership', 'Conversion Copywriting', 'Executive Ghostwriting', 'Webflow CMS'] }
+      },
+      F04: {
+        fresher: { id: 'CAND_019', role: 'Social Media & Community Coordinator', deg: 'UG', degLabel: 'BA (Hons) JMC', college: 'Sophia College, Mumbai', city: 'Mumbai', exp: 0.0, employer: '[D2CBrand_B - Beauty & Lifestyle Startup]', ugcNet: false,
+          bullets: ['Conceptualized and edited 39+ trend-jacking Reels with 3 videos crossing 500K+ organic views', 'Managed daily community moderation and WhatsApp Channel broadcasts for 209K+ active subscribers'],
+          portfolio: ['Social media calendar & analytics case study', 'Instagram & YouTube Shorts growth deck'], skills: ['Meta Business Suite', 'CapCut', 'Instagram Reels', 'Community Management', 'Content Calendar Planning', 'Sprout Social'] },
+        mid: { id: 'CAND_024', role: 'Platform Growth & Community Lead', deg: 'PG', degLabel: 'MA JMC', college: 'XIC, Mumbai', city: 'Mumbai', exp: 4.9, employer: '[CreatorNetwork_C - Pop-Culture Media Page]', ugcNet: false,
+          bullets: ['Scaled brand Instagram & YouTube Shorts from 8K to 85K followers in 8 months with 20% engagement rate', 'Directed paid social boosting, Discord/WhatsApp growth funnels, and crisis moderation playbooks'],
+          portfolio: ['Multi-platform growth & funnel dashboard', 'Viral Reels & brand IP showreel'], skills: ['Meta Business Suite', 'Paid Social Boosting', 'Social Funnel Analytics', 'Crisis Moderation', 'WhatsApp Channel Growth', 'YouTube Shorts'] }
+      },
+      F05: {
+        fresher: { id: 'CAND_025', role: 'PR Account Executive', deg: 'UG', degLabel: 'BA / BBA Advertising & PR', college: 'Lady Shri Ram College, DU', city: 'Delhi NCR', exp: 0.0, employer: '[BoutiquePR_B - Consumer & Lifestyle PR]', ugcNet: false,
+          bullets: ['Secured 40+ earned media placements across Tier-1 Indian dailies and trade portals within 6 months', 'Compiled daily Meltwater/Wizikey media monitoring digests and quarterly Share-of-Voice decks'],
+          portfolio: ['Earned media clipping tracker (anonymized)', 'Press release & crisis draft exercise'], skills: ['Press Release Writing', 'Journalist Relations', 'Media Monitoring', 'Meltwater', 'Press Kit Creation', 'Crisis PR Support'] },
+        mid: { id: 'CAND_030', role: 'Senior PR & Media Relations Lead', deg: 'PG', degLabel: 'MA Advertising / PR', college: 'MOP Vaishnav College, Chennai', city: 'Chennai', exp: 3.9, employer: '[BoutiquePR_B] & [TechPR_C]', ugcNet: false,
+          bullets: ['Drafted press releases, leadership authored articles, and Q&A briefing books for 65 product launches', 'Coordinated press conferences and Tier-1 business journalist outreach across Kolkata, Mumbai & Delhi NCR'],
+          portfolio: ['Spokesperson briefing book sample', 'Quarterly SOV & earned-media ROI deck'], skills: ['Tier-1 Business Media Outreach', 'Share of Voice (SOV) Reporting', 'Crisis PR Support', 'Cision', 'Spokesperson Briefing Books'] }
+      },
+      F06: {
+        fresher: { id: 'CAND_031', role: 'Investor Relations & Corp Comms Associate', deg: 'PG', degLabel: 'MBA / PGDM', college: 'Lady Shri Ram College, DU', city: 'Delhi NCR', exp: 0.4, employer: '[BFSI_D - Private Sector Bank]', ugcNet: false,
+          bullets: ['Supported leadership town-halls, executive LinkedIn decks, and annual ESG report editorial coordination', 'Managed monthly employee newsletter & intranet reaching 40K+ pan-India staff with 51% readership'],
+          portfolio: ['Brand messaging & ESG report excerpts', 'Internal comms campaign case study'], skills: ['Corporate Writing', 'Intranet Management', 'Internal Newsletters', 'Brand Voice Alignment', 'Executive Speechwriting', 'Investor Relations'] },
+        mid: { id: 'CAND_036', role: 'Employee & Brand Communications Specialist', deg: 'PG', degLabel: 'MBA / PGDM', college: 'XIC, Mumbai', city: 'Mumbai', exp: 3.7, employer: '[Enterprise_A - IT Services MNC]', ugcNet: false,
+          bullets: ['Standardized brand tone-of-voice guidelines across 4 business units, cutting editorial review cycles by 37%', 'Drafted quarterly earnings stakeholder advisories, change comms, and CXO keynote speeches'],
+          portfolio: ['Executive speech & town-hall deck', 'ESG & change-comms case study'], skills: ['ESG & Sustainability Reporting', 'SharePoint / Poppulo', 'Change Communications', 'Executive Speechwriting', 'Stakeholder Communication'] }
+      },
+      F07: {
+        fresher: { id: 'CAND_038', role: 'Junior Copywriter', deg: 'UG', degLabel: 'BA (Hons) JMC', college: 'University of Hyderabad', city: 'Hyderabad', exp: 0.7, employer: '[BrandStudio_C - Integrated Creative Agency]', ugcNet: false,
+          bullets: ['Wrote copy for 28+ festive and digital video campaigns across FMCG, BFSI, and D2C clients', 'Developed high-converting Meta/YouTube ad hooks improving campaign CTR by 60%'],
+          portfolio: ['Spec & live ad campaign copy book', 'DVC/TVC storyboard scripts'], skills: ['Ad Copywriting', 'Campaign Ideation', 'Brand Storytelling', 'Taglines & Print Ads', 'Pitch Deck Development'] },
+        mid: { id: 'CAND_042', role: 'Brand Copywriter & Creative Lead', deg: 'UG', degLabel: 'BA (Hons) English', college: 'St. Francis College, Hyderabad', city: 'Hyderabad', exp: 5.0, employer: '[DigitalCreative_B - Mumbai Ad Hotshop]', ugcNet: false,
+          bullets: ['Contributed concepts and copy to 3 new-business pitch decks resulting in 2 marquee retainer wins', 'Led integrated 360° brand campaigns and consumer-insight mining across 39+ festive/digital films'],
+          portfolio: ['Brand voice manifesto', '360° campaign & TVC storyboard reel'], skills: ['Integrated 360 Campaigns', 'TVC / DVC Storyboarding', 'Consumer Insight Mining', 'Creative Strategy', 'Pitch Deck Development'] }
+      },
+      F08: {
+        fresher: { id: 'CAND_043', role: 'Digital Marketing Executive', deg: 'UG', degLabel: 'BA (Hons) JMC', college: 'Scottish Church College, Kolkata', city: 'Kolkata', exp: 0.6, employer: '[Ecomm_B - Consumer Marketplace]', ugcNet: false,
+          bullets: ['Executed multi-channel email & paid social campaigns generating 87+ qualified leads at 61% lower CPL', 'Tracked weekly campaign attribution in GA4 & Looker Studio across ₹51L monthly ad budgets'],
+          portfolio: ['GA4 & Meta Ads campaign teardown', 'Email funnel & CTR dashboard sample'], skills: ['Digital Campaign Execution', 'Meta Ads Manager', 'Google Analytics 4 (GA4)', 'Lead Generation', 'Funnel Attribution', 'A/B Testing'] },
+        mid: { id: 'CAND_048', role: 'Content & Growth Marketing Manager', deg: 'UG', degLabel: 'BCom (Hons)', college: 'University of Calcutta', city: 'Kolkata', exp: 5.0, employer: '[EdTech_C - Upskilling Company]', ugcNet: false,
+          bullets: ['Launched 51 seasonal acquisition funnels generating 223+ qualified leads at 26% lower CPL', 'Owned ROAS/CAC optimization and weekly GA4/Looker attribution across ₹79L monthly ad budgets'],
+          portfolio: ['Growth experiment & ROAS log', 'Full-funnel CRM & paid attribution deck'], skills: ['ROAS / CAC Optimization', 'Looker Studio', 'Google Ads', 'Meta Ads Manager', 'Funnel Attribution', 'Email Marketing'] }
+      },
+      F09: {
+        fresher: { id: 'CAND_050', role: 'SEO Content Writer', deg: 'UG', degLabel: 'BSc Computer Science', college: 'St. Xavier\'s College, Mumbai', city: 'Mumbai', exp: 1.0, employer: '[FinTech_D - Personal Finance Portal]', ugcNet: false,
+          bullets: ['Ranked 82+ commercial & informational articles in Google Top 3, growing organic traffic by 51%', 'Fixed 44+ crawl errors via Screaming Frog & structured FAQ/Article schema for AI Overviews (GEO)'],
+          portfolio: ['Live GSC traffic growth case study', 'Technical SEO & schema audit deck'], skills: ['Keyword Research', 'Google Search Console', 'SEO Content Briefs', 'Screaming Frog', 'Generative Engine Optimization (GEO)', 'GA4'] },
+        mid: { id: 'CAND_054', role: 'SEO Content Strategist', deg: 'UG', degLabel: 'BA (Hons) English', college: 'Manipal MIC', city: 'Bengaluru', exp: 3.9, employer: '[Publisher_B - Digital Media Group]', ugcNet: false,
+          bullets: ['Ranked 67+ commercial pages in Google Top 3 (+46% traffic) and boosted AI Overview / LLM citation share', 'Led programmatic SEO, SERP intent clustering, and Core Web Vitals technical audits across 60+ site fixes'],
+          portfolio: ['Programmatic SEO & GEO audit deck', 'Multi-cluster keyword roadmap'], skills: ['SERP Intent Clustering', 'Programmatic SEO', 'Generative Engine Optimization (GEO)', 'Screaming Frog', 'Ahrefs / SEMrush'] }
+      },
+      F10: {
+        fresher: { id: 'CAND_055', role: 'UGC Campaign Coordinator', deg: 'UG', degLabel: 'BA (Hons) JMC', college: 'Scottish Church College, Kolkata', city: 'Kolkata', exp: 0.7, employer: '[MediaAgency_D - Branded Content Desk]', ugcNet: false,
+          bullets: ['Executed festive UGC seeding campaigns delivering 85K+ video views at 58% lower CPV vs benchmark', 'Negotiated creator retainers, usage rights, and deliverable SLAs across ₹19L quarterly budgets'],
+          portfolio: ['Regional creator shortlist & vetting sheet', 'UGC creative brief & contract checklist'], skills: ['UGC Brief Writing', 'Influencer Scouting', 'Deliverable Tracking', 'YouTube Creator Vetting', 'Creator Contracts', 'Qoruz'] },
+        mid: { id: 'CAND_060', role: 'Creator Talent & Partnerships Lead', deg: 'UG', degLabel: 'BBA (Hons)', college: 'University of Hyderabad', city: 'Hyderabad', exp: 5.2, employer: '[InfluencerTech_C - Creator Marketplace]', ugcNet: false,
+          bullets: ['Negotiated creator retainers, whitelisting & usage rights across ₹63L quarterly campaign budgets', 'Onboarded regional vernacular creators across Hindi, Bengali & English niches driving 191K+ views'],
+          portfolio: ['Creator campaign ROI & EMV dashboard', 'Whitelisting & usage-rights contract pack'], skills: ['Whitelisting Paid UGC', 'Regional Vernacular Creator Seeding', 'Modash / Qoruz / Kofluence', 'Creator Contracts', 'Affiliate ROI'] }
+      },
+      F11: {
+        fresher: { id: 'CAND_062', role: 'Junior Video Editor', deg: 'UG', degLabel: 'BA (Hons) JMC', college: 'MOP Vaishnav College, Chennai', city: 'Chennai', exp: 0.0, employer: '[OTTPlatform_C - Regional Streaming Service]', ugcNet: false,
+          bullets: ['Edited 29+ long-form YouTube documentaries & short-form Reels in Premiere Pro and After Effects', 'Built reusable motion-graphics lower-thirds & explainer templates cutting edit turnaround by 43%'],
+          portfolio: ['2-minute editing & cinematography showreel', 'Motion graphics & template reel'], skills: ['Adobe Premiere Pro', 'DaVinci Resolve', 'CapCut', 'Lighting & Sound Setup', 'OTT Delivery Specs & Metadata'] },
+        mid: { id: 'CAND_066', role: 'OTT Content Operations & Video Producer', deg: 'UG', degLabel: 'BA (Hons) JMC', college: 'AJK MCRC, Jamia Millia Islamia', city: 'Delhi NCR', exp: 4.2, employer: '[OTTPlatform_C - Regional Streaming Service]', ugcNet: false,
+          bullets: ['Managed OTT video QC, subtitle sync, and thumbnail metadata workflows across 30+ episodic assets', 'Shot & lit multi-camera interviews for 48 branded video episodes and digital documentary units'],
+          portfolio: ['OTT & documentary showreel', 'Visual packaging & metadata QC log'], skills: ['OTT Delivery Specs & Metadata', 'Multi-Cam Studio Production', 'After Effects Motion Graphics', 'Documentary Storyboarding', 'DaVinci Resolve'] }
+      },
+      F12: {
+        fresher: { id: 'CAND_068', role: 'Broadcast & Audio Assistant', deg: 'UG', degLabel: 'BA/BSc Digital Media', college: 'XIC, Mumbai', city: 'Mumbai', exp: 0.7, employer: '[AudioOTT_D - Spoken Word Platform]', ugcNet: false,
+          bullets: ['Researched guests, drafted interview rundowns, and anchored 16 live studio bulletins & radio shows', 'Cleaned dialogue, mixed soundscapes, and clipped audiograms improving episode completion rates'],
+          portfolio: ['On-camera anchor & voiceover showreel', 'Episode rundown & script pack'], skills: ['Bulletin Rundowns', 'Voiceover & Anchoring', 'Podcast Scripting', 'Guest Research', 'RSS Distribution (Spotify/Apple)'] },
+        mid: { id: 'CAND_072', role: 'Radio & Podcast Producer', deg: 'PG', degLabel: 'MA JMC', college: 'XIC, Mumbai', city: 'Mumbai', exp: 4.4, employer: '[AudioOTT_D] & [PodcastNet_A]', ugcNet: false,
+          bullets: ['Anchored and produced 59 live studio bulletins & narrative audio episodes across Spotify/Apple RSS', 'Coordinated PCR schedules, Descript/Riverside remote captures, and video-podcast repurposing'],
+          portfolio: ['Published podcast RSS episode links', 'Broadcast PCR & anchor showreel'], skills: ['Audio Editing (Audition)', 'Video-Podcast Repurposing', 'Descript / Riverside.fm', 'PCR / Broadcast Operations', 'RSS Distribution'] }
+      },
+      F13: {
+        fresher: { id: 'CAND_074', role: 'Event Communications Executive', deg: 'UG', degLabel: 'BBA Marketing', college: 'IIMC, New Delhi', city: 'Delhi NCR', exp: 0.0, employer: '[EventAgency_A - Experiential & Live IP Firm]', ugcNet: false,
+          bullets: ['Ran real-time event social coverage and post-event highlight reels driving 60% higher registrations', 'Built sponsorship pitch decks and managed run-of-show deliverables across multi-stage cultural fests'],
+          portfolio: ['Sponsorship proposal sample', 'Post-event media coverage dossier'], skills: ['Event Promotion & PR', 'Sponsor Pitch Decks', 'On-Ground Brand Activations', 'Event Logistics & Run-of-Show', 'Vendor Coordination'] },
+        mid: { id: 'CAND_078', role: 'Senior Event & Festival Producer', deg: 'UG', degLabel: 'BA (Hons) JMC', college: 'Asutosh College, Calcutta Univ', city: 'Kolkata', exp: 3.6, employer: '[EventAgency_A] & [ActivationCo_D]', ugcNet: false,
+          bullets: ['Coordinated on-ground logistics, VIP speaker hospitality & press lounges across 80+ conferences', 'Owned experiential ROI reporting, budget reconciliation & live social coverage ops (+62% signups)'],
+          portfolio: ['Event run-of-show & activation deck', 'Festival sponsorship ROI dossier'], skills: ['Festival Programming', 'Experiential ROI Reporting', 'VIP & Speaker Hospitality', 'Budget Reconciliation', 'Event Logistics'] }
+      },
+      F14: {
+        fresher: { id: 'CAND_079', role: 'Market & Media Research Associate', deg: 'UG', degLabel: 'BA/BSc Economics', college: 'Scottish Church College, Kolkata', city: 'Kolkata', exp: 0.0, employer: '[ResearchFirm_A - Media & Consumer Insights]', ugcNet: false,
+          bullets: ['Analyzed 111K+ social conversations in Brandwatch/Talkwalker to surface brand sentiment & trends', 'Designed quantitative consumer surveys (n=1,300) and built Looker Studio / Excel insight decks'],
+          portfolio: ['Social listening sentiment report', 'Looker Studio / Excel audience dashboard'], skills: ['Social Listening', 'Audience Sentiment Analysis', 'Survey Design (Qualtrics)', 'Excel Pivot Tables', 'GA4 & Looker Studio'] },
+        mid: { id: 'CAND_084', role: 'Audience Insights & Media Intelligence Lead', deg: 'PG', degLabel: 'MA JMC', college: 'University of Mumbai', city: 'Mumbai', exp: 3.8, employer: '[SocialIntel_D - ORM & Listening Consultancy]', ugcNet: false,
+          bullets: ['Fielded quantitative consumer studies (n=4,700) tracking metro vs Tier-2 Indian media demographics', 'Built weekly SQL, BARC/Comscore & Looker Studio dashboards pinpointing highest-retaining video formats'],
+          portfolio: ['Multi-market sentiment & SOV report', 'Qualitative + SQL research deck'], skills: ['BARC / Comscore Media Metrics', 'SQL / Python Basics', 'Brandwatch / Talkwalker', 'Content Attribution Dashboards', 'Social Listening'] }
+      },
+      F15: {
+        fresher: { id: 'CAND_086', role: 'Language Editor & Subtitler', deg: 'UG', degLabel: 'BA (Hons) JMC', college: 'SIMC, Pune', city: 'Remote India', exp: 0.3, employer: '[VernacularNews_B - Bengali/Hindi Digital Desk]', ugcNet: false,
+          bullets: ['Translated and localized 49+ hours of regional OTT web series & documentary subtitles using Aegisub', 'Edited 26+ Bengali-to-English feature stories and digital news scripts preserving idiomatic tone'],
+          portfolio: ['SRT subtitle file & time-code QA log', 'Bilingual translation comparison samples'], skills: ['English-Bengali / Hindi Translation', 'Subtitling & Time-Coding', 'Cultural Adaptation', 'Vernacular Copy Editing', 'Glossary Management'] },
+        mid: { id: 'CAND_090', role: 'Subtitling & Localization Specialist', deg: 'UG', degLabel: 'BA (Hons) English', college: 'Kamala Nehru College, DU', city: 'Delhi NCR', exp: 3.9, employer: '[VernacularNews_B] & [PubHouse_C]', ugcNet: false,
+          bullets: ['Localized 82+ hours of OTT web series subtitles and edited 85+ vernacular digital news scripts', 'Maintained bilingual terminology glossaries & CAT tool pipelines (Smartcat/Trados) across 3 accounts'],
+          portfolio: ['OTT localization QA showcase', 'Published vernacular editorial clips'], skills: ['CAT Tools (Smartcat / Trados)', 'Subtitle Edit / Aegisub', 'OTT Localization QA', 'Multilingual Vendor Coordination', 'Cultural Adaptation'] }
+      },
+      F16: {
+        fresher: { id: 'CAND_093', role: 'Ad Operations Associate', deg: 'UG', degLabel: 'BA (Hons) JMC', college: 'Kamala Nehru College, DU', city: 'Delhi NCR', exp: 0.7, employer: '[PublisherAdOps_B - Digital News Inventory]', ugcNet: false,
+          bullets: ['Monitored daily campaign pacing in Google Ad Manager and resolved tag errors (+54% recovered impressions)', 'Assisted planning ₹28L+ multi-channel media budgets balancing reach, frequency, and CPV targets'],
+          portfolio: ['Sample Excel media-plan & CPM model', 'Campaign pacing & QA report'], skills: ['Campaign Trafficking', 'Google Ad Manager (GAM)', 'Ad Tag QA', 'CPM / CPC Math', 'Media Plan Excel Modeling', 'IAS/DV Brand Safety'] },
+        mid: { id: 'CAND_096', role: 'Media Buying & Programmatic Executive', deg: 'UG', degLabel: 'BCom (Hons)', college: 'Manipal MIC', city: 'Bengaluru', exp: 4.2, employer: '[Programmatic_C] & [OTTAds_D]', ugcNet: false,
+          bullets: ['Trafficked & QA-tested display/video campaigns in GAM and CM360 with 99.5% delivery accuracy', 'Planned ₹77L+ DV360, Meta & YouTube media budgets with IAS/DV viewability & post-campaign reports'],
+          portfolio: ['AdOps trafficking QA checklist', 'Cross-channel media-mix & CPM model'], skills: ['DV360 / Programmatic Buying', 'CM360', 'Meta & YouTube Media Buying', 'Viewability & Brand Safety (IAS/DV)', 'Media Plan Excel'] }
+      },
+      F17: {
+        fresher: { id: 'CAND_097', role: 'Fundraising & NGO Comms Associate', deg: 'UG', degLabel: 'BA (Hons) Political Science', college: 'Asutosh College, Calcutta Univ', city: 'Kolkata', exp: 0.0, employer: '[ClimateNet_C - Environmental Advocacy]', ugcNet: false,
+          bullets: ['Documented 76+ grassroots beneficiary case studies across rural West Bengal & Odisha for donor reports', 'Designed bilingual IEC awareness toolkits & WhatsApp campaigns reaching 194K+ community households'],
+          portfolio: ['Field impact story & photo essay', 'Advocacy campaign IEC toolkit'], skills: ['Impact Storytelling', 'Field Documentation', 'Social Impact Campaigns', 'Community Outreach', 'Annual Report Writing', 'Grant Comms'] },
+        mid: { id: 'CAND_102', role: 'Development Communications Officer', deg: 'UG', degLabel: 'BA (Hons) JMC', college: 'XIC, Mumbai', city: 'Mumbai', exp: 5.4, employer: '[NGO_A - Education & Livelihoods Foundation]', ugcNet: false,
+          bullets: ['Scaled bilingual IEC awareness toolkits and WhatsApp campaigns reaching 232K+ community households', 'Coordinated media briefings, CSR partner reporting & participatory photo/video impact documentation'],
+          portfolio: ['Annual / CSR impact report samples', 'Participatory field visual essay'], skills: ['CSR Partner Reporting', 'Participatory Video Documentation', 'Advocacy Toolkits', 'Grant & Proposal Comms', 'Donor Newsletters'] }
+      },
+      F18: {
+        fresher: { id: 'CAND_103', role: 'Media Studies Research Assistant', deg: 'PG', degLabel: 'MA JMC', college: 'Presidency University, Kolkata', city: 'Kolkata', exp: 0.1, employer: '[University_A - State Univ JMC Dept]', ugcNet: false,
+          bullets: ['Assisted BA (Hons) JMC labs in reporting, media ethics, and communication research methods', 'Conducted NVivo qualitative coding across 3,000+ social media news posts for an ICSSR-funded project'],
+          portfolio: ['Working papers / literature review', 'Sample UG lecture syllabus (NEP 2020)'], skills: ['Qualitative Content Analysis', 'Literature Reviews', 'APA / MLA Citation', 'Media Theory', 'Curriculum Design (NEP 2020)'] },
+        mid: { id: 'CAND_108', role: 'Media Research Associate / Lecturer (UGC-NET)', deg: 'PhD', degLabel: 'PhD JMC + UGC-NET', college: 'St. Xavier\'s College, Mumbai', city: 'Mumbai', exp: 5.3, employer: '[PolicyInstitute_C] & [College_B]', ugcNet: true,
+          bullets: ['Conducted NVivo coding across 6,700+ posts and published peer-reviewed studies on digital misinformation', 'Edited academic manuscripts, NEP-aligned syllabus modules, and supervised undergraduate research theses'],
+          portfolio: ['Peer-reviewed journal publication archive', 'NVivo / SPSS research methodology appendix'], skills: ['UGC-NET Qualified', 'SPSS / NVivo Coding', 'Peer-Reviewed Journal Publishing', 'Grant Writing', 'Academic Editing', 'Classroom Facilitation'] }
+      },
+      F19: {
+        fresher: { id: 'CAND_111', role: 'Political Communications Executive', deg: 'UG', degLabel: 'BA (Hons) Political Science', college: 'Amity Noida', city: 'Delhi NCR', exp: 0.8, employer: '[PAConsult_B] & [ThinkTank_A Delhi]', ugcNet: false,
+          bullets: ['Organized 48 policy roundtables bridging researchers, journalists, and public-sector stakeholders', 'Monitored parliamentary proceedings and state gazettes, producing daily briefing memos for leadership'],
+          portfolio: ['2-page policy brief & op-ed samples', 'Public campaign messaging case study'], skills: ['Policy Brief Writing', 'Public Campaign Messaging', 'Stakeholder Mapping', 'Political Social Media', 'Op-Ed Drafting', 'Constituency War-Room'] },
+        mid: { id: 'CAND_114', role: 'Public Affairs & Policy Comms Strategist', deg: 'PG', degLabel: 'MA Sociology', college: 'GGSIPU, New Delhi', city: 'Delhi NCR', exp: 5.1, employer: '[ThinkTank_A - Public Policy Institute Delhi]', ugcNet: false,
+          bullets: ['Drafted 24+ regulatory summaries, government consultation submissions & national op-eds on digital policy', 'Directed multilingual voter messaging & constituency digital war-room operations across state campaigns'],
+          portfolio: ['Legislative tracking digest', 'Regulatory advocacy & campaign deck'], skills: ['Parliamentary / Regulatory Tracking', 'Government Consultation Submissions', 'Regulatory Advocacy Comms', 'Multilingual Voter Messaging'] }
+      },
+      F20: {
+        fresher: { id: 'CAND_116', role: 'Content Designer / Junior UX Writer', deg: 'UG', degLabel: 'BA (Hons) JMC', college: 'Kamala Nehru College, DU', city: 'Delhi NCR', exp: 0.8, employer: '[FinTech_A - Consumer Payments App]', ugcNet: false,
+          bullets: ['Rewrote onboarding and checkout UI microcopy in Figma, reducing user drop-off by 30%', 'Restructured 43+ Zendesk help-center articles cutting repetitive customer support tickets by 47%'],
+          portfolio: ['Figma UX microcopy before/after case study', 'Help-center IA & chatbot flow diagram'], skills: ['Figma Basics', 'UI Microcopy', 'User Flows & Error Messages', 'Plain-Language Editing', 'Prompt & Guardrail Writing', 'Usability Testing'] },
+        mid: { id: 'CAND_120', role: 'Senior Content & Conversation Designer', deg: 'UG', degLabel: 'BA (Hons) English', college: 'Sophia College, Mumbai', city: 'Mumbai', exp: 4.5, employer: '[HealthApp_C] & [AIAssistant_D]', ugcNet: false,
+          bullets: ['Designed conversational fallback prompts & tone guidelines for a bilingual customer-support AI bot', 'Rewrote high-friction checkout & onboarding flows in Figma, reducing drop-off by 61%'],
+          portfolio: ['Chatbot conversation flow architecture', 'Enterprise Figma content design system'], skills: ['Figma Content Design Systems', 'Chatbot / LLM Conversation Flows', 'Prompt & Guardrail Writing', 'Usability Testing', 'Zendesk / Confluence'] }
+      }
+    };
+
+    /* =========================================================================
+       5. UPGRADE 1: 6 PRE-LOADED ANONYMIZED INDIAN PERSONAS FOR FIT CHECK
+       ========================================================================= */
+    const FC_PERSONAS = [
+      { id: 'CAND_001', famId: 'F01', label: 'Mumbai MoJo & News Fresher', sub: 'BA Media Studies • 0.0 yrs', deg: 'UG', exp: 0.0, ugcNet: false, portfolio: true,
+        text: `CANDIDATE ID: CAND_001 (ANONYMIZED) | Mumbai, India\nEDUCATION: BA Media Studies, Xavier Institute of Communications (XIC), Mumbai (2025)\nINTERNSHIP: News Reporter Intern at [HyperlocalMedia_E]\n- Produced 12 vertical mobile journalism (MoJo) reels covering civic beats (28% avg completion rate)\n- Verified 31+ viral social media claims using reverse image search and InVID/WeVerify\nSKILLS: Digital Storytelling, News Reporting, WordPress CMS, Headline Writing, Interviewing, Mobile Journalism (MoJo), Short-Form News Reels, Fact-Checking\nPORTFOLIO: Published digital bylines & OSINT verification log` },
+      { id: 'CAND_055', famId: 'F10', label: 'Kolkata BA JMC Creator/UGC', sub: 'BA (Hons) JMC • 0.7 yrs', deg: 'UG', exp: 0.7, ugcNet: false, portfolio: true,
+        text: `CANDIDATE ID: CAND_055 (ANONYMIZED) | Kolkata, India\nEDUCATION: BA (Hons) Journalism & Mass Communication, Scottish Church College, Kolkata\nEXPERIENCE (0.7 yrs): Junior UGC Campaign Coordinator at [MediaAgency_D]\n- Executed festive UGC seeding campaigns delivering 85K+ video views at 58% lower CPV\n- Negotiated creator retainers and deliverable SLAs across ₹19L quarterly budgets using Qoruz & Excel\nSKILLS: UGC Brief Writing, Influencer Scouting, Deliverable Tracking, Instagram / YouTube Creator Vetting, Creator Outreach & Negotiation, Content Calendar Planning, Canva\nPORTFOLIO: Regional creator shortlist & UGC brief deck` },
+      { id: 'CAND_019', famId: 'F04', label: 'Mumbai Social Media & Reels', sub: 'BA (Hons) JMC • 0.0 yrs', deg: 'UG', exp: 0.0, ugcNet: false, portfolio: true,
+        text: `CANDIDATE ID: CAND_019 (ANONYMIZED) | Mumbai, India\nEDUCATION: BA (Hons) JMC, Sophia College, Mumbai\nINTERNSHIP: Community Manager Intern at [D2CBrand_B]\n- Edited 39+ trend-jacking Instagram Reels & YouTube Shorts with 3 videos crossing 500K+ views\n- Managed daily community moderation and WhatsApp Channel broadcasts for 209K subscribers\nSKILLS: Meta Business Suite, CapCut, Instagram Reels, YouTube Shorts, Canva, Content Calendar Planning, Community Management, Sprout Social\nPORTFOLIO: Reels showreel & analytics growth deck` },
+      { id: 'CAND_111', famId: 'F19', label: 'Delhi Policy & Public Affairs', sub: 'BA Political Science • 0.8 yrs', deg: 'UG', exp: 0.8, ugcNet: false, portfolio: true,
+        text: `CANDIDATE ID: CAND_111 (ANONYMIZED) | Delhi NCR, India\nEDUCATION: BA (Hons) Political Science, Amity Noida\nEXPERIENCE (0.8 yrs): Political Communications Executive at [PAConsult_B]\n- Organized 48 policy roundtables bridging researchers, journalists, and public-sector stakeholders\n- Monitored parliamentary proceedings and drafted op-eds and daily briefing memos\nSKILLS: Policy Brief Writing, Public Campaign Messaging, Stakeholder Mapping, Political Social Media, Op-Ed Drafting, Parliamentary / Regulatory Tracking, Press Release Writing\nPORTFOLIO: 2-page policy briefs & op-ed clips` },
+      { id: 'CAND_118', famId: 'F20', label: 'Delhi UX & Content Designer', sub: 'BA (Hons) English • 2.1 yrs', deg: 'UG', exp: 2.1, ugcNet: false, portfolio: true,
+        text: `CANDIDATE ID: CAND_118 (ANONYMIZED) | Delhi NCR, India\nEDUCATION: BA (Hons) English, IIMC New Delhi\nEXPERIENCE (2.1 yrs): Content Designer at [AIAssistant_D] & UX Writer at [SaaS_B]\n- Rewrote onboarding and checkout UI microcopy in Figma, reducing user drop-off by 61%\n- Designed conversational fallback prompts and help-center IA in Zendesk\nSKILLS: UI Microcopy, Figma Basics, Plain-Language Editing, User Flows & Error Messages, Content Style Guides, Zendesk / Confluence, Chatbot / LLM Conversation Flows, Prompt & Guardrail Writing\nPORTFOLIO: Figma microcopy case studies & chatbot flow diagrams` },
+      { id: 'CAND_107', famId: 'F18', label: 'MA JMC + UGC-NET Researcher', sub: 'MA JMC + NET • 2.5 yrs', deg: 'PG', exp: 2.5, ugcNet: true, portfolio: true,
+        text: `CANDIDATE ID: CAND_107 (ANONYMIZED) | Delhi NCR, India\nEDUCATION: MA Journalism & Mass Communication | UGC-NET Qualified\nEXPERIENCE (2.5 yrs): Media Research Associate at [College_B]\n- Assisted BA (Hons) JMC labs and conducted NVivo qualitative coding across 4,000+ social media news posts\n- Edited academic manuscripts, peer-reviewed papers, and NEP-aligned syllabus modules\nSKILLS: Qualitative Content Analysis, Literature Reviews, Academic Editing, APA / MLA Citation, Media Theory & Pedagogy, Classroom Facilitation, UGC-NET Qualified, SPSS / NVivo Coding\nPORTFOLIO: Peer-reviewed journal papers & UG lecture syllabus` }
+    ];
+
+    /* =========================================================================
+       6. SOCIAL MEDIA JOURNALISM 4-TRACK HUB DATA
+       ========================================================================= */
+    const SMJ_TRACKS = [
+      { num: '01', title: 'Social-First Reporting & Explainers', accent: '#06b6d4', families: ['F01', 'F11'],
+        desc: 'Breaking news packaging, 60-second vertical video explainers, live threads, and Mobile Journalism (MoJo) for Instagram Reels, YouTube Shorts, X, and WhatsApp Channels.',
+        titles: ['Social Media Journalist', 'Vertical Video Journalist', 'MoJo Reporter', 'Social News Producer'],
+        skills: ['60-sec script hooks', 'CapCut / Premiere Pro', 'AP / Editorial Ethics', 'Live-event mobile shooting'] },
+      { num: '02', title: 'Social Newsgathering & OSINT Verification', accent: '#ec4899', families: ['F01', 'F02'],
+        desc: 'Sourcing eyewitness UGC during breaking events, verifying metadata, debunking AI deepfakes, geolocating footage, and clearing copyright permissions.',
+        titles: ['OSINT Verification Journalist', 'Fact Checker', 'UGC News Producer', 'Disinformation Analyst'],
+        skills: ['InVID / WeVerify', 'Reverse Image Search', 'Google Earth Geolocation', 'Deepfake & Provenance QA'] },
+      { num: '03', title: 'Audience Development & Platform Distribution', accent: '#f59e0b', families: ['F02', 'F04', 'F09'],
+        desc: 'Optimizing newsroom stories for Google Discover and social algorithms, running WhatsApp/push alerts, and converting casual viewers into newsletter subscribers.',
+        titles: ['Audience Development Editor', 'Social Distribution Editor', 'Newsletter Growth Editor', 'Content Performance Analyst'],
+        skills: ['Chartbeat / Parse.ly', 'Google Discover SEO', 'Substack / Beehiiv', 'A/B Headline Testing'] },
+      { num: '04', title: 'Newsroom Community & Live Engagement', accent: '#10b981', families: ['F04', 'F14'],
+        desc: 'Moderating newsroom communities, hosting YouTube Live / X Spaces Q&As, and running audience-driven crowdsourced civic investigations.',
+        titles: ['Newsroom Community Editor', 'Audience Engagement Journalist', 'Live Social Host', 'Social Listening Analyst'],
+        skills: ['Live Interviewing', 'Moderation Safety Guidelines', 'Crowdsource Callouts', 'Sentiment Tracking'] }
+    ];
+
+    const SMJ_ORGS = [
+      { name: 'The Quint / WebQoof', hub: 'Delhi NCR', focus: 'MoJo video explainers + IFCN-certified fact-checking & OSINT' },
+      { name: 'Brut India', hub: 'Mumbai / Delhi', focus: 'Social-first vertical documentaries & youth-facing reels' },
+      { name: 'Scroll.in & Newslaundry', hub: 'Mumbai / Delhi', focus: 'Reader-funded explanatory journalism, podcasts & newsletters' },
+      { name: 'The Indian Express / Mint', hub: 'Delhi / Mumbai', focus: 'Google Discover, Chartbeat audience desks & AI editorial QA' },
+      { name: 'BOOM Live / Alt News', hub: 'Mumbai / Remote', focus: 'Dedicated misinformation debunking & OSINT verification' },
+      { name: 'Faye D\'Souza / Beatroot', hub: 'Bengaluru / Mumbai', focus: 'Creator-led Instagram newsroom & WhatsApp Channel briefings' },
+      { name: 'The Lallantop / TV9 Digital', hub: 'Noida (Delhi NCR)', focus: 'High-scale Hindi digital video journalism & YouTube news' },
+      { name: 'Anandabazar / Eisamay Digital', hub: 'Kolkata', focus: 'Regional Bengali social desks, Reels news & vernacular SEO' }
+    ];
+
+    /* =========================================================================
+       7. APPLICATION STATE
+       ========================================================================= */
+    const state = {
+      activeTab: 'radar',
+      // Radar
+      radarCity: 'ALL',
+      radarExp: 'ALL',
+      radarFamily: 'ALL',
+      radarWorkMode: 'ALL',
+      radarUgOnly: false,
+      // Career Tree
+      treeQuery: '',
+      treeFilter: 'ALL',
+      expandedClusters: new Set(['C1', 'C2']),
+      expandedFamilies: new Set(['F01', 'F04']),
+      selectedFamilyId: 'F01',
+      selectedRoleName: null,
+      bpExpanded: true,
+      bpView: 'fresher',
+      // Fit Check
+      fcPersonaId: 'CAND_001',
+      fcDegree: 'UG',
+      fcExp: 0.0,
+      fcUgcNet: false,
+      fcPortfolio: true,
+      fcOpenGateIdx: null,
+      // Dream Simulator & Upgrade 3 Pivot Matrix
+      dreamFamily: 'F01',
+      dreamCity: 'Mumbai',
+      dreamMode: 'fast',
+      selectedPivotId: 'F04'
+    };
+
+    /* =========================================================================
+       8. UTILITIES (ESCAPING, BADGES, TOASTS, THEME, TABS)
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      const header = document.getElementById('main-header');
+      header.className = `sticky top-0 z-40 backdrop-blur-md border-b border-[var(--border-subtle)] ${isDark ? 'bg-[#090f1d]/90' : 'bg-white/90'}`;
+      document.getElementById('theme-btn').textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function gateBadgeHTML(gate, compact = false) {
+      if (gate === 'NET') {
+        return `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/30">${compact ? '🎓 NET' : '🎓 PG/PhD + UGC-NET'}</span>`;
+      }
+      if (gate === 'PG') {
+        return `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-500/20 text-amber-400 border border-amber-500/30">${compact ? '🔒 PG/2+yr' : '🔒 PG / 2+ Yr Gate'}</span>`;
+      }
+      return `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">${compact ? '🌱 UG' : '🌱 UG Entry'}</span>`;
+    }
+
+    function workModeBadgeHTML(mode) {
+      const cls = mode === 'Remote'
+        ? 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30'
+        : mode === 'Hybrid'
+        ? 'bg-violet-500/15 text-violet-400 border-violet-500/30'
+        : 'bg-slate-500/15 text-sub border-[var(--border-subtle)]';
+      return `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${cls}">${mode}</span>`;
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      const activeEl = document.getElementById(`tab-${tabId}`);
+      if (activeEl) activeEl.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = `tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 ${
+          active
+            ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/25'
+            : 'surface-2 text-sub hover:text-main'
+        }`;
+      });
+    }
+
+    /* =========================================================================
+       9. TAB 1: OPPORTUNITY RADAR ENGINE (UPGRADES 4 & 5)
+       ========================================================================= */
+    function setRadarCity(cityId) {
+      state.radarCity = state.radarCity === cityId ? 'ALL' : cityId;
+      renderRadar();
+    }
+    function setRadarExp(expId) {
+      state.radarExp = state.radarExp === expId ? 'ALL' : expId;
+      renderRadar();
+    }
+    function setRadarFamily(famId) {
+      state.radarFamily = state.radarFamily === famId ? 'ALL' : famId;
+      renderRadar();
+    }
+    function setRadarWorkMode(wm) {
+      state.radarWorkMode = wm;
+      renderRadar();
+    }
+    function toggleRadarUgOnly() {
+      state.radarUgOnly = document.getElementById('radar-ug-only').checked;
+      renderRadar();
+    }
+    function resetRadarFilters() {
+      state.radarCity = 'ALL';
+      state.radarExp = 'ALL';
+      state.radarFamily = 'ALL';
+      state.radarWorkMode = 'ALL';
+      state.radarUgOnly = false;
+      document.getElementById('radar-ug-only').checked = false;
+      document.getElementById('radar-search-input').value = '';
+      renderRadar();
+      showToast('Opportunity Radar filters reset');
+    }
+
+    function renderRadar() {
+      // Update breadcrumbs & Work Mode buttons
+      document.getElementById('radar-crumb-city').textContent = state.radarCity === 'ALL' ? '📍 All India (8 Hubs)' : `📍 ${state.radarCity}`;
+      document.getElementById('radar-crumb-exp').textContent = state.radarExp === 'ALL' ? '⏱️ All Experience' : `⏱️ ${state.radarExp}`;
+      document.getElementById('radar-crumb-fam').textContent = state.radarFamily === 'ALL' ? '📂 All 20 Families' : `📂 ${state.radarFamily} ${FAMILY_MAP[state.radarFamily].name}`;
+
+      document.querySelectorAll('.wm-btn').forEach(b => {
+        const on = b.dataset.wm === state.radarWorkMode;
+        b.className = `wm-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${on ? 'bg-cyan-500 text-slate-950' : 'text-sub hover:text-main'}`;
+      });
+
+      // Compute city-scaled KPIs
+      const activeLoc = LOCATIONS.find(l => l.id === state.radarCity);
+      const totalOpenings = activeLoc ? activeLoc.openings : LOCATIONS.reduce((s, l) => s + l.openings, 0);
+      const fresherPct = activeLoc ? activeLoc.fresherShare : 27;
+      const medPay = activeLoc ? (4.2 * activeLoc.payMult).toFixed(1) : '4.2';
+
+      document.getElementById('radar-kpi-openings').textContent = `${totalOpenings.toLocaleString('en-IN')}+`;
+      document.getElementById('radar-kpi-scope').textContent = activeLoc ? `${activeLoc.label} • ${activeLoc.tag}` : 'Across 8 major hubs & 20 families';
+      document.getElementById('radar-kpi-fresher').textContent = `${fresherPct}%`;
+      document.getElementById('radar-kpi-pay').textContent = `₹${medPay} LPA`;
+
+      // 1. Render Locations Grid
+      const locEl = document.getElementById('radar-locations-grid');
+      locEl.innerHTML = LOCATIONS.map(loc => {
+        const selected = state.radarCity === loc.id;
+        return `
+          <button type="button" onclick="setRadarCity('${loc.id}')" class="text-left rounded-xl p-3 border transition ${
+            selected
+              ? 'border-cyan-400 bg-cyan-500/15 ring-2 ring-cyan-500/30'
+              : 'surface-2 hover:border-cyan-500/40'
+          }">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-extrabold text-main">${loc.label}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">${loc.fresherShare}% Fr</span>
+            </div>
+            <div class="text-lg font-black text-cyan-400 mt-1">${loc.openings.toLocaleString('en-IN')}</div>
+            <div class="text-[10px] text-dim truncate mt-0.5">${loc.tag}</div>
+          </button>
+        `;
+      }).join('');
+
+      // 2. Render Experience Range Split Bars
+      const expEl = document.getElementById('radar-exp-bars');
+      expEl.innerHTML = EXP_BANDS.map(band => {
+        const isSel = state.radarExp === band.id;
+        const count = Math.round((totalOpenings * band.pct) / 100);
+        return `
+          <button type="button" onclick="setRadarExp('${band.id}')" class="w-full text-left p-2.5 rounded-xl border transition ${
+            isSel ? 'border-cyan-400 bg-cyan-500/10' : 'surface-2 hover:border-slate-500/40'
+          }">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-bold text-main">${band.short}</span>
+              <span class="font-extrabold" style="color:${band.color};">${count.toLocaleString('en-IN')} <span class="text-dim font-medium">(${band.pct}%)</span></span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800/80 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${band.pct * 2.4}%; max-width:100%; background:${band.color};"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // 3. Render Job Family Availability Bars
+      const famEl = document.getElementById('radar-family-bars');
+      const maxFam = Math.max(...FAMILIES.map(f => f.openings));
+      famEl.innerHTML = FAMILIES.map(f => {
+        const cl = CLUSTER_MAP[f.cluster];
+        const isSel = state.radarFamily === f.id;
+        const cityBoost = activeLoc ? (activeLoc.topFams.includes(f.id) ? 0.34 : 0.14) : 1;
+        const est = Math.max(25, Math.round(f.openings * cityBoost));
+        const pct = Math.min(100, Math.round((f.openings / maxFam) * 100));
+        return `
+          <button type="button" onclick="setRadarFamily('${f.id}')" class="text-left p-2.5 rounded-xl border transition ${
+            isSel ? 'border-cyan-400 bg-cyan-500/15' : 'surface-2 hover:border-slate-500/40'
+          }">
+            <div class="flex items-center justify-between gap-1 text-[11px] mb-1">
+              <span class="font-bold text-main truncate"><span style="color:${cl.accent};">${f.id}</span> ${f.name}</span>
+              <span class="font-extrabold text-sub shrink-0">${est.toLocaleString('en-IN')}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800/80 overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pct}%; background:${cl.accent};"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // 4. Render Matching JDs
+      renderRadarJDs();
+    }
+
+    function renderRadarJDs() {
+      const q = (document.getElementById('radar-search-input')?.value || '').trim().toLowerCase();
+      const filtered = JD_BENCHMARK.filter(jd => {
+        if (state.radarCity !== 'ALL' && jd.city !== state.radarCity && !FAMILY_MAP[jd.familyId].topHubs.includes(state.radarCity)) return false;
+        if (state.radarExp !== 'ALL') {
+          if (state.radarExp === 'Senior (6-10 yrs)' || state.radarExp === 'Leadership (10+ yrs)') {
+            if (jd.expBand !== 'Mid-Level (3-6 yrs)') return false;
+          } else if (jd.expBand !== state.radarExp) {
+            return false;
+          }
+        }
+        if (state.radarFamily !== 'ALL' && jd.familyId !== state.radarFamily) return false;
+        if (state.radarWorkMode !== 'ALL' && jd.workMode !== state.radarWorkMode) return false;
+        if (state.radarUgOnly && jd.gate !== 'UG') return false;
+        if (q) {
+          const hay = `${jd.title} ${jd.familyName} ${jd.city} ${jd.employer} ${jd.reqSkills.join(' ')} ${jd.prefSkills.join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('radar-jd-count').textContent = filtered.length;
+      document.getElementById('radar-kpi-jds').textContent = `${filtered.length} / 60`;
+
+      const grid = document.getElementById('radar-jds-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full surface-2 rounded-2xl p-8 text-center space-y-2">
+            <div class="text-2xl">🔎</div>
+            <div class="text-sm font-bold text-main">No JDs match this exact combination</div>
+            <p class="text-xs text-dim">Try clearing the Work Mode, UG-Only toggle, or city filter to inspect adjacent roles.</p>
+            <button type="button" onclick="resetRadarFilters()" class="mt-2 px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-extrabold">Reset All Filters</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(jd => {
+        const cl = CLUSTER_MAP[jd.clusterId];
+        const cityDisplay = state.radarCity !== 'ALL' ? state.radarCity : jd.city;
+        const encTitle = encodeURIComponent(jd.title);
+        const encCity = encodeURIComponent(cityDisplay === 'Remote India' ? 'India' : cityDisplay);
+        const liUrl = `https://www.linkedin.com/jobs/search/?keywords=${encTitle}&location=${encCity}%2C%20India`;
+        const nkUrl = `https://www.naukri.com/${jd.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-jobs`;
+        const indUrl = `https://in.indeed.com/jobs?q=${encTitle}&l=${encCity}`;
+        return `
+          <article class="surface-2 rounded-2xl p-4 flex flex-col justify-between gap-3 hover:border-cyan-500/40 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md" style="background:${cl.accent}22; color:${cl.accent};">${jd.familyId} • ${jd.familyName}</span>
+                <div class="flex items-center gap-1">
+                  ${workModeBadgeHTML(jd.workMode)}
+                  ${gateBadgeHTML(jd.gate, true)}
+                </div>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-main leading-snug">${escapeHtml(jd.title)}</h3>
+                <div class="text-[11px] text-sub mt-0.5">🏢 ${escapeHtml(jd.employer)} • 📍 ${escapeHtml(cityDisplay)}</div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] pt-1">
+                <span class="font-bold text-emerald-400">${jd.payLabel}</span>
+                <span class="text-dim font-semibold">⏱️ ${jd.expBand}</span>
+              </div>
+              <!-- Required vs Good-to-Have Skills -->
+              <div class="space-y-1.5 pt-2 border-t border-[var(--border-subtle)]">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-dim">Required Skills</div>
+                <div class="flex flex-wrap gap-1">
+                  ${jd.reqSkills.map(s => `<span class="px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 text-[10px] font-semibold">${escapeHtml(s)}</span>`).join('')}
+                </div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-dim pt-1">Good-to-Have (Edge)</div>
+                <div class="flex flex-wrap gap-1">
+                  ${jd.prefSkills.map(s => `<span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 text-[10px] font-semibold">${escapeHtml(s)}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Row -->
+            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5">
+                <a href="${liUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/35 text-blue-400 text-[10px] font-extrabold transition">LinkedIn ↗</a>
+                <a href="${nkUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-cyan-600/20 hover:bg-cyan-600/35 text-cyan-400 text-[10px] font-extrabold transition">Naukri ↗</a>
+                <a href="${indUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-violet-600/20 hover:bg-violet-600/35 text-violet-400 text-[10px] font-extrabold transition">Indeed ↗</a>
+              </div>
+              <button type="button" onclick="jumpToTreeFamily('${jd.familyId}')" class="text-[10px] font-extrabold text-emerald-400 hover:underline">
+                Ladder &amp; CV →
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       10. TAB 2: EXPANDABLE CAREER TREE + CV BLUEPRINTS (UPGRADES 2 & 5)
+       ========================================================================= */
+    const TREE_FILTERS = [
+      { id: 'ALL', label: 'All Roles' },
+      { id: 'CORE', label: '🎯 Core JMC' },
+      { id: 'ADJACENT', label: '🔀 Adjacent Streams' },
+      { id: 'SMJ', label: '📱 Social Media Journalism' },
+      { id: 'NEW', label: '✨ New 2026 / AI & OTT' },
+      { id: 'UG', label: '🌱 UG Entry-Eligible' },
+      { id: 'GATED', label: '🔒 PG / UGC-NET Gated' }
+    ];
+
+    function renderTreeFilterPills() {
+      document.getElementById('tree-filter-pills').innerHTML = TREE_FILTERS.map(f => {
+        const active = state.treeFilter === f.id;
+        return `<button type="button" onclick="setTreeFilter('${f.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition ${
+          active ? 'bg-cyan-500 text-slate-950' : 'surface-2 text-sub hover:text-main'
+        }">${f.label}</button>`;
+      }).join('');
+    }
+
+    function setTreeFilter(fId) {
+      state.treeFilter = fId;
+      if (fId !== 'ALL') {
+        CLUSTERS.forEach(c => state.expandedClusters.add(c.id));
+        FAMILIES.forEach(f => state.expandedFamilies.add(f.id));
+      }
+      renderTreeFilterPills();
+      renderTree();
+    }
+
+    function onTreeSearch(val) {
+      state.treeQuery = val.trim().toLowerCase();
+      if (state.treeQuery) {
+        CLUSTERS.forEach(c => state.expandedClusters.add(c.id));
+        FAMILIES.forEach(f => state.expandedFamilies.add(f.id));
+      }
+      renderTree();
+    }
+
+    function treeExpandAll() {
+      CLUSTERS.forEach(c => state.expandedClusters.add(c.id));
+      FAMILIES.forEach(f => state.expandedFamilies.add(f.id));
+      renderTree();
+    }
+    function treeFamiliesOnly() {
+      CLUSTERS.forEach(c => state.expandedClusters.add(c.id));
+      state.expandedFamilies.clear();
+      renderTree();
+    }
+    function treeCollapseAll() {
+      state.expandedClusters.clear();
+      state.expandedFamilies.clear();
+      renderTree();
+    }
+
+    function toggleCluster(cid) {
+      if (state.expandedClusters.has(cid)) state.expandedClusters.delete(cid);
+      else state.expandedClusters.add(cid);
+      renderTree();
+    }
+    function toggleFamily(fid) {
+      if (state.expandedFamilies.has(fid)) state.expandedFamilies.delete(fid);
+      else state.expandedFamilies.add(fid);
+      state.selectedFamilyId = fid;
+      state.selectedRoleName = null;
+      renderTree();
+      renderTreeDetailPanel();
+    }
+    function selectRole(fid, roleName) {
+      state.selectedFamilyId = fid;
+      state.selectedRoleName = roleName;
+      renderTree();
+      renderTreeDetailPanel();
+    }
+    function jumpToTreeFamily(fid) {
+      const fam = FAMILY_MAP[fid];
+      if (!fam) return;
+      state.expandedClusters.add(fam.cluster);
+      state.expandedFamilies.add(fid);
+      state.selectedFamilyId = fid;
+      state.selectedRoleName = null;
+      switchTab('tree');
+      renderTree();
+      renderTreeDetailPanel();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function roleMatchesFilter(fam, r) {
+      if (state.treeFilter === 'CORE' && fam.jmcFit !== 'CORE') return false;
+      if (state.treeFilter === 'ADJACENT' && fam.jmcFit !== 'ADJACENT') return false;
+      if (state.treeFilter === 'SMJ' && !r.smj) return false;
+      if (state.treeFilter === 'NEW' && !r.nw) return false;
+      if (state.treeFilter === 'UG' && r.g !== 'UG') return false;
+      if (state.treeFilter === 'GATED' && r.g === 'UG') return false;
+      if (state.treeQuery) {
+        const hay = `${r.n} ${fam.name} ${fam.id} ${fam.coreSkills.join(' ')}`.toLowerCase();
+        if (!hay.includes(state.treeQuery)) return false;
+      }
+      return true;
+    }
+
+    function renderTree() {
+      let visibleRoles = 0;
+      const html = CLUSTERS.map(cl => {
+        const clFams = FAMILIES.filter(f => f.cluster === cl.id).map(f => ({
+          fam: f,
+          roles: f.roles.filter(r => roleMatchesFilter(f, r))
+        })).filter(x => x.roles.length > 0);
+
+        if (!clFams.length) return '';
+        const clRoleCount = clFams.reduce((s, x) => s + x.roles.length, 0);
+        visibleRoles += clRoleCount;
+        const isClOpen = state.expandedClusters.has(cl.id);
+
+        return `
+          <div class="rounded-2xl border border-[var(--border-subtle)] overflow-hidden">
+            <button type="button" onclick="toggleCluster('${cl.id}')" class="w-full px-3.5 py-3 text-left flex items-center justify-between gap-2 surface-2 hover:opacity-95 transition" style="border-left:4px solid ${cl.accent};">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-base shrink-0">${cl.icon}</span>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-extrabold text-main truncate">${cl.name}</div>
+                  <div class="text-[10px] text-dim truncate">${clFams.length} Job Families • ${clRoleCount} Roles</div>
+                </div>
+              </div>
+              <span class="w-6 h-6 rounded-lg surface-card flex items-center justify-center text-xs font-bold shrink-0" style="color:${cl.accent};">${isClOpen ? '−' : '+'}</span>
+            </button>
+            ${isClOpen ? `
+              <div class="p-3 space-y-2">
+                <div class="tree-branch space-y-2">
+                  ${clFams.map(({ fam, roles }) => {
+                    const isFamOpen = state.expandedFamilies.has(fam.id);
+                    const isSelFam = state.selectedFamilyId === fam.id;
+                    return `
+                      <div class="relative tree-node-line">
+                        <div class="rounded-xl border transition ${isSelFam ? 'border-cyan-400/70 bg-cyan-500/5' : 'border-[var(--border-subtle)] surface-2'}">
+                          <button type="button" onclick="toggleFamily('${fam.id}')" class="w-full px-3 py-2.5 text-left flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                              <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:${cl.accent}22; color:${cl.accent};">${fam.id}</span>
+                                <span class="text-xs font-extrabold text-main">${fam.name}</span>
+                                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${fam.jmcFit === 'CORE' ? 'bg-cyan-500/15 text-cyan-400' : 'bg-slate-500/15 text-dim'}">${fam.jmcFit}</span>
+                              </div>
+                              <div class="text-[10px] text-dim mt-0.5">₹${fam.startPay}L → ₹${fam.ceilingPay}L+ • ${roles.length} matching roles</div>
+                            </div>
+                            <span class="text-xs font-bold text-sub shrink-0">${isFamOpen ? '▼' : '▶'}</span>
+                          </button>
+                          ${isFamOpen ? `
+                            <div class="px-3 pb-3 pt-1 border-t border-[var(--border-subtle)]">
+                              <div class="tree-branch space-y-1.5 pt-1.5">
+                                ${roles.map(r => {
+                                  const selRole = isSelFam && state.selectedRoleName === r.n;
+                                  return `
+                                    <button type="button" onclick="selectRole('${fam.id}', '${escapeHtml(r.n).replace(/'/g, "\\'")}')" class="relative tree-node-line w-full text-left px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 transition ${
+                                      selRole ? 'bg-cyan-500/20 text-cyan-300 font-bold' : 'hover:bg-slate-500/10 text-sub'
+                                    }">
+                                      <span class="truncate">${escapeHtml(r.n)}</span>
+                                      <span class="flex items-center gap-1 shrink-0">
+                                        ${r.smj ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-rose-500/20 text-rose-400">SMJ</span>' : ''}
+                                        ${r.nw ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-violet-500/20 text-violet-400">2026</span>' : ''}
+                                        ${gateBadgeHTML(r.g, true)}
+                                      </span>
+                                    </button>
+                                  `;
+                                }).join('')}
+                              </div>
+                            </div>
+                          ` : ''}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('tree-container').innerHTML = html || `<div class="p-8 text-center text-xs text-dim">No roles match "${escapeHtml(state.treeQuery)}".</div>`;
+      document.getElementById('tree-match-badge').textContent = `${visibleRoles} / ${TOTAL_ROLES} Roles`;
+    }
+
+    function buildBottomToTopLadderHTML(fam, accent, compact = false) {
+      // Display Tier 4 Leadership at TOP down to Tier 1 Fresher at BOTTOM
+      const rungsTopDown = [...fam.ladder].reverse();
+      return `
+        <div class="space-y-2">
+          ${rungsTopDown.map((r, idx) => {
+            const isTop = idx === 0;
+            const isBase = idx === rungsTopDown.length - 1;
+            return `
+              <div class="relative rounded-xl p-3 border ${isBase ? 'border-emerald-500/40 bg-emerald-500/5' : isTop ? 'border-amber-500/40 bg-amber-500/5' : 'surface-2'}">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider" style="color:${isBase ? '#10b981' : isTop ? '#f59e0b' : accent};">
+                    Tier ${r.tier} ${isBase ? '• Entry Base' : isTop ? '• Summit' : ''}
+                  </span>
+                  <span class="text-xs font-black text-emerald-400">${r.pay}</span>
+                </div>
+                <div class="text-xs font-extrabold text-main mt-0.5">${escapeHtml(r.title)}</div>
+                ${!compact ? `<div class="text-[11px] text-dim mt-0.5">⏱️ ${r.exp} — ${escapeHtml(r.focus)}</div>` : `<div class="text-[10px] text-dim">⏱️ ${r.exp}</div>`}
+                ${!isBase ? `<div class="text-center text-[10px] font-black text-dim mt-1 -mb-1">▲</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function highlightMetrics(text) {
+      return escapeHtml(text).replace(/(₹?\d[\d.,]*\+?%?(?:\s*(?:K|L|Cr|M|hrs|hours|yrs|months))?)/g, '<strong class="text-emerald-400 font-extrabold">$1</strong>');
+    }
+
+    function renderCvProfileCard(prof, accent, compact, famId, tierKey) {
+      const isFresher = tierKey === 'fresher';
+      return `
+        <div class="rounded-xl p-3 border ${isFresher ? 'border-emerald-500/35 bg-emerald-500/5' : 'border-violet-500/35 bg-violet-500/5'} space-y-2">
+          <div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${isFresher ? 'bg-emerald-500/20 text-emerald-400' : 'bg-violet-500/20 text-violet-400'}">
+                ${prof.id} • ${isFresher ? 'Fresher' : 'Mid'} (${prof.exp.toFixed(1)} yrs)
+              </span>
+              ${prof.ugcNet ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400">UGC-NET</span>' : ''}
+            </div>
+            <div class="text-xs font-extrabold text-main mt-1">${escapeHtml(prof.role)}</div>
+            <div class="text-[10px] text-sub">${escapeHtml(prof.degLabel)} • ${escapeHtml(prof.college)}</div>
+            <div class="text-[10px] text-dim">📍 ${escapeHtml(prof.city)} • 🏢 ${escapeHtml(prof.employer)}</div>
+          </div>
+          <div class="space-y-1">
+            ${prof.bullets.map(b => `<div class="flex items-start gap-1.5 text-[11px] text-sub leading-relaxed"><span class="text-cyan-400 shrink-0">▸</span><span>${highlightMetrics(b)}</span></div>`).join('')}
+          </div>
+          <div class="pt-1.5 border-t border-[var(--border-subtle)] flex flex-wrap gap-1">
+            ${prof.portfolio.map(p => `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-semibold">📎 ${escapeHtml(p)}</span>`).join('')}
+          </div>
+          ${!compact ? `<div class="flex flex-wrap gap-1">${prof.skills.map(s => `<span class="px-1.5 py-0.5 rounded surface-2 text-[10px] text-sub">${escapeHtml(s)}</span>`).join('')}</div>` : ''}
+          <div class="pt-1.5 border-t border-[var(--border-subtle)] flex items-center justify-between">
+            <span class="text-[9px] text-dim">Zero-PII Sample</span>
+            <button type="button" onclick="loadBlueprintIntoFitCheck('${famId}', '${tierKey}')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold" style="background:${accent}25; color:${accent};">
+              🎯 Test CV in Fit Check →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleBlueprintCard() {
+      state.bpExpanded = !state.bpExpanded;
+      renderTreeDetailPanel();
+    }
+    function setBlueprintView(v) {
+      state.bpView = v;
+      renderTreeDetailPanel();
+    }
+
+    function renderTreeDetailPanel() {
+      const fam = FAMILY_MAP[state.selectedFamilyId] || FAMILIES[0];
+      const cl = CLUSTER_MAP[fam.cluster];
+      const bp = FAMILY_CV_BLUEPRINTS[fam.id];
+      const selectedRoleObj = state.selectedRoleName ? fam.roles.find(r => r.n === state.selectedRoleName) : null;
+
+      document.getElementById('tree-detail-panel').innerHTML = `
+        <!-- Header -->
+        <div class="pb-4 border-b border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-black" style="background:${cl.accent}22; color:${cl.accent};">${fam.id} • ${cl.name}</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${fam.jmcFit === 'CORE' ? 'bg-cyan-500/15 text-cyan-400' : 'bg-amber-500/15 text-amber-400'}">${fam.jmcFit} JMC STREAM</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-black text-main">${fam.name}</h2>
+          ${selectedRoleObj ? `
+            <div class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <div class="text-[10px] text-cyan-400 font-bold uppercase">Selected Role</div>
+                <div class="text-xs font-extrabold text-main">${escapeHtml(selectedRoleObj.n)}</div>
+              </div>
+              ${gateBadgeHTML(selectedRoleObj.g)}
+            </div>
+          ` : ''}
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div class="surface-2 rounded-xl p-2 text-center">
+              <div class="text-[10px] text-dim">Est. Openings</div>
+              <div class="text-xs font-black text-cyan-400">${fam.openings.toLocaleString('en-IN')}</div>
+            </div>
+            <div class="surface-2 rounded-xl p-2 text-center">
+              <div class="text-[10px] text-dim">Fresher Pay</div>
+              <div class="text-xs font-black text-emerald-400">₹${fam.startPay}L+</div>
+            </div>
+            <div class="surface-2 rounded-xl p-2 text-center">
+              <div class="text-[10px] text-dim">Lead Ceiling</div>
+              <div class="text-xs font-black text-amber-400">₹${fam.ceilingPay}L+</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-to-Top Ladder -->
+        <div class="py-4 border-b border-[var(--border-subtle)]">
+          <h3 class="text-xs sm:text-sm font-extrabold text-main mb-0.5"><span style="color:${cl.accent};">▲</span> Bottom-to-Top Career Progression</h3>
+          <p class="text-[11px] text-dim mb-3">Starts at Tier 1 Fresher (bottom) and climbs to Tier 4 Leadership (top)</p>
+          ${buildBottomToTopLadderHTML(fam, cl.accent, false)}
+        </div>
+
+        <!-- UPGRADE 2: Winning Anonymized CV Blueprint -->
+        <div class="py-4 border-b border-[var(--border-subtle)]">
+          <div class="surface-2 rounded-2xl border border-cyan-500/30 overflow-hidden">
+            <button type="button" onclick="toggleBlueprintCard()" class="w-full p-3 text-left flex items-center justify-between gap-2 hover:opacity-95 transition">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase bg-cyan-500/20 text-cyan-400">Upgrade 2 • Anonymized CV Blueprint</span>
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/15 text-amber-400">Portfolio Required</span>
+                </div>
+                <div class="text-xs sm:text-sm font-extrabold text-main mt-1">📄 What Gets Shortlisted (${fam.id})</div>
+              </div>
+              <span class="text-xs font-bold text-cyan-400">${state.bpExpanded ? '▲' : '▼'}</span>
+            </button>
+            ${state.bpExpanded && bp ? `
+              <div class="px-3 pb-3 pt-2 border-t border-[var(--border-subtle)] space-y-2.5">
+                <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-950/40">
+                  <button type="button" onclick="setBlueprintView('fresher')" class="py-1.5 rounded-lg text-[10px] font-bold ${state.bpView === 'fresher' ? 'bg-emerald-500 text-slate-950' : 'text-sub'}">🌱 Fresher</button>
+                  <button type="button" onclick="setBlueprintView('mid')" class="py-1.5 rounded-lg text-[10px] font-bold ${state.bpView === 'mid' ? 'bg-violet-500 text-white' : 'text-sub'}">🚀 Mid (3–6y)</button>
+                  <button type="button" onclick="setBlueprintView('compare')" class="py-1.5 rounded-lg text-[10px] font-bold ${state.bpView === 'compare' ? 'bg-cyan-500 text-slate-950' : 'text-sub'}">⚖️ Compare</button>
+                </div>
+                ${state.bpView === 'fresher' ? renderCvProfileCard(bp.fresher, cl.accent, false, fam.id, 'fresher') : ''}
+                ${state.bpView === 'mid' ? renderCvProfileCard(bp.mid, cl.accent, false, fam.id, 'mid') : ''}
+                ${state.bpView === 'compare' ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${renderCvProfileCard(bp.fresher, cl.accent, true, fam.id, 'fresher')}
+                    ${renderCvProfileCard(bp.mid, cl.accent, true, fam.id, 'mid')}
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+
+        <!-- Top Employers & Quick Jump Actions -->
+        <div class="pt-4 space-y-3">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-dim mb-1.5">Top Indian Employers &amp; Hubs</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${fam.employers.map(e => `<span class="px-2 py-0.5 rounded-lg surface-2 text-[10px] font-semibold text-sub">${escapeHtml(e)}</span>`).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="openDreamForFamily('${fam.id}')" class="py-2 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-extrabold">🚀 Simulate 10-Yr Path</button>
+            <button type="button" onclick="openRadarForFamily('${fam.id}')" class="py-2 px-3 rounded-xl surface-2 hover:border-cyan-500/40 text-xs font-extrabold text-cyan-400">📡 View ${fam.id} JDs</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openRadarForFamily(fid) {
+      state.radarFamily = fid;
+      switchTab('radar');
+      renderRadar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openDreamForFamily(fid) {
+      state.dreamFamily = fid;
+      const fam = FAMILY_MAP[fid];
+      state.selectedPivotId = fam.adjacent[0];
+      document.getElementById('dream-family-select').value = fid;
+      switchTab('dream');
+      renderDreamSimulator();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       11. TAB 3: RESUME-TO-ROLE FIT CHECK ENGINE (UPGRADE 1)
+       ========================================================================= */
+    function initFitCheck() {
+      renderPersonaPills();
+      loadPersona('CAND_001');
+    }
+
+    function renderPersonaPills() {
+      document.getElementById('fc-persona-pills').innerHTML = FC_PERSONAS.map(p => {
+        const active = state.fcPersonaId === p.id;
+        return `
+          <button type="button" onclick="loadPersona('${p.id}')" class="text-left p-2.5 rounded-xl border transition ${
+            active ? 'border-cyan-400 bg-cyan-500/15' : 'surface-2 hover:border-cyan-500/40'
+          }">
+            <div class="text-[11px] font-extrabold text-main truncate">${p.label}</div>
+            <div class="text-[10px] text-dim truncate">${p.id} • ${p.sub}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadPersona(pid) {
+      const p = FC_PERSONAS.find(x => x.id === pid);
+      if (!p) return;
+      state.fcPersonaId = pid;
+      state.fcDegree = p.deg;
+      state.fcExp = p.exp;
+      state.fcUgcNet = p.ugcNet;
+      state.fcPortfolio = p.portfolio;
+      document.getElementById('fc-resume-input').value = p.text;
+      document.getElementById('fc-exp-slider').value = p.exp;
+      document.getElementById('fc-exp-val').textContent = `${p.exp.toFixed(1)} yrs`;
+      document.getElementById('fc-ugc-toggle').checked = p.ugcNet;
+      document.getElementById('fc-portfolio-toggle').checked = p.portfolio;
+      syncDegreeButtons();
+      renderPersonaPills();
+      runFitCheckEngine();
+    }
+
+    function loadBlueprintIntoFitCheck(famId, tierKey) {
+      const bp = FAMILY_CV_BLUEPRINTS[famId];
+      const fam = FAMILY_MAP[famId];
+      if (!bp || !bp[tierKey]) return;
+      const p = bp[tierKey];
+      const txt = `CANDIDATE ID: ${p.id} (ANONYMIZED) | ${p.city}, India\nTARGET STREAM: ${fam.id} — ${fam.name} (${p.role})\nEDUCATION: ${p.degLabel}, ${p.college}\nEXPERIENCE (${p.exp.toFixed(1)} yrs): ${p.role} at ${p.employer}\n- ${p.bullets.join('\n- ')}\nSKILLS: ${p.skills.join(', ')}\nPORTFOLIO ARTIFACTS: ${p.portfolio.join('; ')}`;
+      state.fcPersonaId = null;
+      state.fcDegree = p.deg;
+      state.fcExp = p.exp;
+      state.fcUgcNet = !!p.ugcNet;
+      state.fcPortfolio = true;
+      document.getElementById('fc-resume-input').value = txt;
+      document.getElementById('fc-exp-slider').value = p.exp;
+      document.getElementById('fc-exp-val').textContent = `${p.exp.toFixed(1)} yrs`;
+      document.getElementById('fc-ugc-toggle').checked = !!p.ugcNet;
+      document.getElementById('fc-portfolio-toggle').checked = true;
+      syncDegreeButtons();
+      renderPersonaPills();
+      switchTab('fitcheck');
+      runFitCheckEngine();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Loaded ${p.id} (${fam.id}) into Fit Check`);
+    }
+
+    function syncDegreeButtons() {
+      document.querySelectorAll('.fc-deg-btn').forEach(b => {
+        const on = b.dataset.deg === state.fcDegree;
+        b.className = `fc-deg-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${on ? 'bg-cyan-500 text-slate-950' : 'surface-card text-sub'}`;
+      });
+    }
+    function setFcDegree(d) { state.fcDegree = d; syncDegreeButtons(); runFitCheckEngine(); }
+    function onFcExpChange(v) { state.fcExp = parseFloat(v); document.getElementById('fc-exp-val').textContent = `${state.fcExp.toFixed(1)} yrs`; runFitCheckEngine(); }
+    function onFcToggleChange() {
+      state.fcUgcNet = document.getElementById('fc-ugc-toggle').checked;
+      state.fcPortfolio = document.getElementById('fc-portfolio-toggle').checked;
+      runFitCheckEngine();
+    }
+    function clearFcInput() {
+      state.fcPersonaId = null;
+      document.getElementById('fc-resume-input').value = '';
+      renderPersonaPills();
+      runFitCheckEngine();
+    }
+
+    function runFitCheckEngine() {
+      const raw = (document.getElementById('fc-resume-input')?.value || '').toLowerCase();
+      const panel = document.getElementById('fc-results-panel');
+      if (!raw.trim()) {
+        panel.innerHTML = `<div class="surface-card rounded-2xl p-8 text-center text-xs text-dim">Paste a resume or select one of the 6 anonymized Indian personas on the left to compute matches.</div>`;
+        return;
+      }
+
+      // Detect skills across all families
+      const detectedSkills = new Set();
+      const famScores = FAMILIES.map(fam => {
+        const allFamSkills = [...fam.coreSkills, ...fam.bridgeSkills];
+        const matched = [];
+        const missing = [];
+        allFamSkills.forEach(sk => {
+          const tokens = sk.toLowerCase().replace(/[()\/-]/g, ' ').split(/\s+/).filter(w => w.length > 2);
+          const hit = raw.includes(sk.toLowerCase()) || (tokens.length > 0 && tokens.filter(t => raw.includes(t)).length >= Math.max(1, Math.ceil(tokens.length * 0.6)));
+          if (hit) { matched.push(sk); detectedSkills.add(sk); }
+          else missing.push(sk);
+        });
+        const nameBoost = raw.includes(fam.name.toLowerCase().split(' ')[0]) ? 0.12 : 0;
+        const skillRatio = matched.length / Math.max(1, fam.coreSkills.length);
+        const portMult = state.fcPortfolio ? 1.0 : 0.82;
+        const score = Math.min(0.98, (0.78 * Math.min(1, skillRatio * 1.45) + nameBoost + (matched.length > 0 ? 0.12 : 0)) * portMult);
+        return { fam, score, matched, missing };
+      }).sort((a, b) => b.score - a.score);
+
+      const topDirect = famScores.slice(0, 3);
+      const topFam = topDirect[0].fam;
+
+      // Adjacent Career Pivots from Top Family's Adjacent Graph
+      const pivotMatches = topFam.adjacent.map(adjId => {
+        const entry = famScores.find(x => x.fam.id === adjId);
+        const shared = topFam.coreSkills.slice(0, 3);
+        const bridge = entry.fam.bridgeSkills.slice(0, 3);
+        return { fam: entry.fam, score: Math.min(0.84, Math.max(0.56, entry.score + 0.34)), shared, bridge };
+      }).sort((a, b) => b.score - a.score).slice(0, 3);
+
+      // Eligibility Gate Inspector: Compare Naive Keyword Overlap vs Gated Score on 4 Gated JDs
+      const gatedJDs = JD_BENCHMARK.filter(j => (j.familyId === topFam.id || j.familyId === 'F18' || j.familyId === 'F06' || j.familyId === 'F02') && j.gate !== 'UG').slice(0, 4);
+      const gateRows = gatedJDs.map(jd => {
+        const famMatch = famScores.find(x => x.fam.id === jd.familyId);
+        const naivePct = Math.round(Math.min(94, Math.max(38, (famMatch.score * 0.92 + 0.15) * 100)));
+        let mult = 1.0;
+        const reasons = [];
+        if (state.fcExp < jd.minExp) {
+          const gap = jd.minExp - state.fcExp;
+          mult *= gap >= 2 ? 0.42 : 0.68;
+          reasons.push(`Needs ${jd.minExp}+ yrs experience (you have ${state.fcExp.toFixed(1)} yrs)`);
+        }
+        if (jd.gate === 'NET' && (state.fcDegree === 'UG' || !state.fcUgcNet)) {
+          mult *= 0.48;
+          reasons.push('Requires PG/PhD + UGC-NET qualification');
+        }
+        if (!state.fcPortfolio) {
+          mult *= 0.85;
+          reasons.push('Missing live portfolio links');
+        }
+        const gatedPct = Math.round(naivePct * mult);
+        return { jd, naivePct, gatedPct, pass: reasons.length === 0, reasons };
+      });
+
+      panel.innerHTML = `
+        <!-- Detected Skills Summary -->
+        <div class="surface-card rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-main">🔍 Detected Mass Media Skills (${detectedSkills.size})</span>
+            <span class="text-[10px] font-bold ${state.fcPortfolio ? 'text-emerald-400' : 'text-rose-400'}">${state.fcPortfolio ? '✓ Portfolio Bonus Active' : '⚠ -18% No Portfolio Penalty'}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${[...detectedSkills].slice(0, 14).map(s => `<span class="px-2 py-0.5 rounded-lg bg-cyan-500/15 text-cyan-300 text-[10px] font-semibold">${escapeHtml(s)}</span>`).join('') || '<span class="text-xs text-dim">Add tools like Premiere Pro, GA4, Meltwater, CapCut, WordPress, or Figma to improve matching.</span>'}
+          </div>
+        </div>
+
+        <!-- Top 3 Direct Matches -->
+        <div class="surface-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-main">🏆 Top 3 Direct Stream Matches</h3>
+            <span class="text-[10px] font-bold text-emerald-400">Day-1 Fit</span>
+          </div>
+          <div class="space-y-2.5">
+            ${topDirect.map((m, i) => {
+              const pct = Math.round(m.score * 100);
+              const cl = CLUSTER_MAP[m.fam.cluster];
+              return `
+                <div class="surface-2 rounded-xl p-3 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:${cl.accent}22; color:${cl.accent};">#${i + 1} • ${m.fam.id}</span>
+                      <span class="text-xs sm:text-sm font-extrabold text-main ml-1.5">${m.fam.name}</span>
+                    </div>
+                    <span class="text-sm font-black text-emerald-400">${pct}%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-emerald-500" style="width:${pct}%"></div></div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-[10px]">
+                    <span class="text-dim">Missing edge tools: <strong class="text-amber-400">${m.missing.slice(0, 3).join(', ')}</strong></span>
+                    <button type="button" onclick="jumpToTreeFamily('${m.fam.id}')" class="font-extrabold text-cyan-400 hover:underline">Open in Tree &amp; CVs →</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Top 3 Adjacent Career Pivots -->
+        <div class="surface-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-main">🔀 Top 3 Adjacent Career Pivots (60–90 Day Upskill)</h3>
+            <span class="text-[10px] font-bold text-violet-400">Transferable Graph</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${pivotMatches.map(p => `
+              <div class="surface-2 rounded-xl p-3 flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-black text-violet-400">${p.fam.id}</span>
+                    <span class="text-xs font-black text-cyan-400">${Math.round(p.score * 100)}% Fit</span>
+                  </div>
+                  <div class="text-xs font-extrabold text-main mt-0.5">${p.fam.name}</div>
+                  <div class="text-[10px] text-emerald-400 font-bold mt-0.5">Ceiling: ₹${p.fam.ceilingPay} LPA</div>
+                  <div class="text-[10px] text-dim mt-1.5">Bridge: <span class="text-sub">${p.bridge.slice(0, 2).join(', ')}</span></div>
+                </div>
+                <button type="button" onclick="openDreamPivot('${topFam.id}', '${p.fam.id}')" class="w-full py-1.5 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 text-[10px] font-extrabold transition">
+                  Inspect Pivot Matrix →
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Eligibility Gate Inspector (Why Naive TF-IDF Fails) -->
+        <div class="surface-card rounded-2xl p-4 space-y-3 border-amber-500/30">
+          <div>
+            <h3 class="text-sm font-extrabold text-main">🛡️ Eligibility Gate Inspector (Naive Keyword vs. Gated Score)</h3>
+            <p class="text-[11px] text-dim">Prevents UG freshers from being misled by keyword overlap on Mid-Level or UGC-NET gated roles.</p>
+          </div>
+          <div class="space-y-2">
+            ${gateRows.map(g => `
+              <div class="surface-2 rounded-xl p-3 space-y-1.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="text-xs font-extrabold text-main">${g.jd.familyId}: ${escapeHtml(g.jd.title)}</div>
+                  <div class="flex items-center gap-2 text-[11px]">
+                    <span class="text-dim">Naive: <strong>${g.naivePct}%</strong></span>
+                    <span class="text-dim">→</span>
+                    <span class="font-black ${g.pass ? 'text-emerald-400' : 'text-rose-400'}">Gated: ${g.gatedPct}%</span>
+                  </div>
+                </div>
+                <div class="text-[10px] ${g.pass ? 'text-emerald-400' : 'text-amber-300'} font-semibold">
+                  ${g.pass ? '✓ All seniority & credential gates satisfied!' : '⚠ Gate Triggered: ' + g.reasons.join(' • ')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       12. TAB 4: DREAM CAREER SIMULATOR + SKILL GAP & PIVOT MATRIX (UPGRADE 3)
+       ========================================================================= */
+    function initDreamSelectors() {
+      document.getElementById('dream-family-select').innerHTML = FAMILIES.map(f => `<option value="${f.id}">${f.id} — ${f.name}</option>`).join('');
+      document.getElementById('dream-city-select').innerHTML = LOCATIONS.map(l => `<option value="${l.id}">${l.label} (${Math.round(l.payMult * 100)}% pay index)</option>`).join('');
+      document.getElementById('dream-family-select').value = state.dreamFamily;
+      document.getElementById('dream-city-select').value = state.dreamCity;
+      syncDreamModeBtns();
+    }
+
+    function syncDreamModeBtns() {
+      const fast = state.dreamMode === 'fast';
+      document.getElementById('dream-mode-steady').className = `py-1.5 rounded-lg text-xs font-bold transition ${!fast ? 'bg-cyan-500 text-slate-950' : 'text-sub'}`;
+      document.getElementById('dream-mode-fast').className = `py-1.5 rounded-lg text-xs font-bold transition ${fast ? 'bg-gradient-to-r from-cyan-500 to-violet-500 text-white' : 'text-sub'}`;
+    }
+
+    function setDreamMode(m) {
+      state.dreamMode = m;
+      syncDreamModeBtns();
+      renderDreamSimulator();
+    }
+
+    function onDreamChange() {
+      state.dreamFamily = document.getElementById('dream-family-select').value;
+      state.dreamCity = document.getElementById('dream-city-select').value;
+      const fam = FAMILY_MAP[state.dreamFamily];
+      if (!fam.adjacent.includes(state.selectedPivotId)) {
+        state.selectedPivotId = fam.adjacent[0];
+      }
+      renderDreamSimulator();
+    }
+
+    function selectDreamPivot(adjId) {
+      state.selectedPivotId = adjId;
+      renderDreamSimulator();
+    }
+
+    function openDreamPivot(fromId, toId) {
+      state.dreamFamily = fromId;
+      state.selectedPivotId = toId;
+      document.getElementById('dream-family-select').value = fromId;
+      switchTab('dream');
+      renderDreamSimulator();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDreamSimulator() {
+      const fam = FAMILY_MAP[state.dreamFamily];
+      const cl = CLUSTER_MAP[fam.cluster];
+      const loc = LOCATIONS.find(l => l.id === state.dreamCity) || LOCATIONS[0];
+      const accel = state.dreamMode === 'fast' ? 1.24 : 1.0;
+
+      // Generate 11-point trajectory (Years 0..10)
+      const pts = [];
+      let cumEarnings = 0;
+      for (let yr = 0; yr <= 10; yr++) {
+        const progress = Math.pow(yr / 10, state.dreamMode === 'fast' ? 0.85 : 1.08);
+        const rawPay = fam.startPay + (fam.ceilingPay - fam.startPay) * progress;
+        const pay = +(rawPay * loc.payMult * (yr === 0 ? 1 : Math.min(accel, 1 + yr * 0.03))).toFixed(1);
+        pts.push({ yr, pay });
+        if (yr < 10) cumEarnings += pay;
+      }
+
+      const maxY = Math.ceil(Math.max(...pts.map(p => p.pay)) / 5) * 5 + 5;
+      const svgW = 680, svgH = 230, padL = 46, padR = 20, padT = 18, padB = 32;
+      const xOf = yr => padL + (yr / 10) * (svgW - padL - padR);
+      const yOf = val => svgH - padB - (val / maxY) * (svgH - padT - padB);
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(p.yr).toFixed(1)},${yOf(p.pay).toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L${xOf(10).toFixed(1)},${yOf(0).toFixed(1)} L${xOf(0).toFixed(1)},${yOf(0).toFixed(1)} Z`;
+
+      // Upgrade 3: Adjacent Pivot Matrix Calculations
+      const pivotFam = FAMILY_MAP[state.selectedPivotId] || FAMILY_MAP[fam.adjacent[0]];
+      const pivotCl = CLUSTER_MAP[pivotFam.cluster];
+      const ceilingDelta = pivotFam.ceilingPay - fam.ceilingPay;
+      const sharedSkills = fam.coreSkills.slice(0, 4);
+      const bridgeTools = pivotFam.bridgeSkills;
+
+      document.getElementById('dream-output').innerHTML = `
+        <!-- Summary Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="surface-card rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase text-dim">Year 0 Fresher Pay (${loc.label})</div>
+            <div class="text-2xl font-black text-emerald-400 mt-1">₹${pts[0].pay} LPA</div>
+          </div>
+          <div class="surface-card rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase text-dim">Year 5 Milestone Pay</div>
+            <div class="text-2xl font-black text-cyan-400 mt-1">₹${pts[5].pay} LPA</div>
+          </div>
+          <div class="surface-card rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase text-dim">Year 10 Summit Pay</div>
+            <div class="text-2xl font-black text-amber-400 mt-1">₹${pts[10].pay} LPA</div>
+          </div>
+          <div class="surface-card rounded-2xl p-4">
+            <div class="text-[10px] font-bold uppercase text-dim">10-Year Cumulative Earnings</div>
+            <div class="text-2xl font-black text-violet-400 mt-1">₹${(cumEarnings / 100).toFixed(2)} Cr</div>
+          </div>
+        </div>
+
+        <!-- SVG Ascent Curve + 90-Day Launchpad -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold text-main">📈 10-Year Salary Ascent Curve — ${fam.name}</h3>
+                <p class="text-[11px] text-dim">Mode: ${state.dreamMode === 'fast' ? '⚡ AI + Live Portfolio Accelerator' : '🌱 Steady Organic Progression'} • Hub: ${loc.label}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:${cl.accent}22; color:${cl.accent};">${fam.id}</span>
+            </div>
+            <div class="w-full overflow-hidden">
+              <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-auto">
+                <defs>
+                  <linearGradient id="dreamGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="${cl.accent}" stop-opacity="0.40" />
+                    <stop offset="100%" stop-color="${cl.accent}" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                ${[0, 0.25, 0.5, 0.75, 1].map(f => {
+                  const val = Math.round(maxY * f);
+                  const y = yOf(val);
+                  return `<line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4" />
+                          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="10">₹${val}L</text>`;
+                }).join('')}
+                <path d="${areaPath}" fill="url(#dreamGrad)" />
+                <path d="${linePath}" fill="none" stroke="${cl.accent}" stroke-width="3" stroke-linecap="round" />
+                ${pts.filter(p => p.yr % 2 === 0).map(p => `
+                  <circle cx="${xOf(p.yr)}" cy="${yOf(p.pay)}" r="4.5" fill="${cl.accent}" stroke="#090f1d" stroke-width="2" />
+                  <text x="${xOf(p.yr)}" y="${yOf(p.pay) - 10}" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">₹${p.pay}L</text>
+                  <text x="${xOf(p.yr)}" y="${svgH - 8}" text-anchor="middle" fill="#94a3b8" font-size="10">Yr ${p.yr}</text>
+                `).join('')}
+              </svg>
+            </div>
+          </div>
+
+          <!-- 90-Day Fresher Launchpad -->
+          <div class="lg:col-span-5 surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <h3 class="text-sm font-extrabold text-main">🗓️ 90-Day Fresher Launchpad (${fam.id})</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="surface-2 rounded-xl p-3">
+                <div class="font-extrabold text-emerald-400">Days 1–30 • Core Tool Mastery</div>
+                <p class="text-sub mt-1">Master <strong>${fam.coreSkills.slice(0, 3).join(', ')}</strong>. Complete 2 guided mini-assignments replicating real Indian agency/newsroom briefs.</p>
+              </div>
+              <div class="surface-2 rounded-xl p-3">
+                <div class="font-extrabold text-cyan-400">Days 31–60 • Live Portfolio Proof</div>
+                <p class="text-sub mt-1">Publish 3 live work samples: <strong>${(FAMILY_CV_BLUEPRINTS[fam.id]?.fresher.portfolio || []).join(' + ')}</strong> on Notion/Substack/YouTube.</p>
+              </div>
+              <div class="surface-2 rounded-xl p-3">
+                <div class="font-extrabold text-violet-400">Days 61–90 • Targeted Outreach</div>
+                <p class="text-sub mt-1">Pitch 15 hiring managers at <strong>${fam.employers.slice(0, 3).join(', ')}</strong> with a 1-page teardown instead of a cold generic CV.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPGRADE 3: SKILL GAP & ADJACENT PIVOT MATRIX -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5 border-violet-500/35 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-violet-500/20 text-violet-400">Upgrade 3 • Adjacent Family Graph</span>
+              <h3 class="text-sm sm:text-base font-extrabold text-main mt-1">🔀 Skill Gap &amp; Adjacent Pivot Matrix (From ${fam.id}: ${fam.name})</h3>
+              <p class="text-xs text-dim">Click any adjacent stream below to compare Shared Core Skills vs. the exact 2–3 Bridge Tools needed to pivot in 60–90 days.</p>
+            </div>
+          </div>
+
+          <!-- Adjacent Stream Pills -->
+          <div class="flex flex-wrap gap-2">
+            ${fam.adjacent.map(adjId => {
+              const af = FAMILY_MAP[adjId];
+              const on = adjId === pivotFam.id;
+              const delta = af.ceilingPay - fam.ceilingPay;
+              return `
+                <button type="button" onclick="selectDreamPivot('${adjId}')" class="px-3 py-2 rounded-xl border text-left transition ${
+                  on ? 'border-violet-400 bg-violet-500/20 ring-2 ring-violet-500/30' : 'surface-2 hover:border-violet-500/40'
+                }">
+                  <div class="text-xs font-extrabold text-main">${af.id}: ${af.name}</div>
+                  <div class="text-[10px] font-bold ${delta >= 0 ? 'text-emerald-400' : 'text-sub'}">
+                    Ceiling ₹${af.ceilingPay}L (${delta >= 0 ? '+' : ''}₹${delta}L)
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Active Pivot Comparison Box -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-2">
+            <div class="md:col-span-5 surface-2 rounded-2xl p-4 border-emerald-500/30 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-emerald-400">✅ Shared Core Skills (Already on Your CV)</span>
+                <span class="text-[10px] font-bold text-dim">Carry-Over</span>
+              </div>
+              <p class="text-[11px] text-dim">Your ${fam.name} foundation already proves storytelling, deadline discipline, and audience instinct:</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${sharedSkills.map(s => `<span class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">✓ ${escapeHtml(s)}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="md:col-span-7 surface-2 rounded-2xl p-4 border-amber-500/30 space-y-2.5">
+              <div class="flex items-center justify-between flex-wrap gap-1">
+                <span class="text-xs font-extrabold text-amber-400">🛠️ 3 Bridge Tools to Unlock ${pivotFam.id} (${pivotFam.name})</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${ceilingDelta >= 0 ? 'bg-emerald-500/20 text-emerald-400' : 'bg-cyan-500/20 text-cyan-400'}">
+                  ${ceilingDelta >= 0 ? `+₹${ceilingDelta} LPA Ceiling Boost` : 'Lateral Craft Expansion'}
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                ${bridgeTools.map((tool, i) => `
+                  <div class="p-2.5 rounded-xl surface-card border border-amber-500/25">
+                    <div class="text-[10px] font-black text-amber-400">STEP ${i + 1}</div>
+                    <div class="text-xs font-extrabold text-main mt-0.5">${escapeHtml(tool)}</div>
+                    <div class="text-[10px] text-dim mt-1">Build 1 live sample project in 2–3 weeks</div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)]">
+                <span class="text-[11px] text-sub">Target employers: <strong>${pivotFam.employers.slice(0, 3).join(', ')}</strong></span>
+                <div class="flex gap-2">
+                  <button type="button" onclick="openDreamForFamily('${pivotFam.id}')" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold text-white" style="background:${pivotCl.accent};">Simulate ${pivotFam.id} →</button>
+                  <button type="button" onclick="openRadarForFamily('${pivotFam.id}')" class="px-3 py-1.5 rounded-lg surface-card text-[11px] font-extrabold text-cyan-400">Browse ${pivotFam.id} JDs</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       13. TAB 5: BOTTOM-TO-TOP LADDERS GALLERY
+       ========================================================================= */
+    function renderLaddersGallery() {
+      const sortBy = document.getElementById('ladders-sort')?.value || 'ceiling';
+      const sorted = [...FAMILIES].sort((a, b) => {
+        if (sortBy === 'ceiling') return b.ceilingPay - a.ceilingPay;
+        if (sortBy === 'fresher') return (b.openings * b.fresherPct) - (a.openings * a.fresherPct);
+        if (sortBy === 'start') return b.startPay - a.startPay;
+        return a.id.localeCompare(b.id);
+      });
+
+      document.getElementById('ladders-grid').innerHTML = sorted.map(fam => {
+        const cl = CLUSTER_MAP[fam.cluster];
+        return `
+          <div class="surface-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-black px-2 py-0.5 rounded" style="background:${cl.accent}22; color:${cl.accent};">${fam.id} • ${fam.jmcFit}</span>
+                <span class="text-[11px] font-extrabold text-amber-400">Summit: ₹${fam.ceilingPay} LPA</span>
+              </div>
+              <h3 class="text-sm font-extrabold text-main mb-3">${fam.name}</h3>
+              ${buildBottomToTopLadderHTML(fam, cl.accent, true)}
+            </div>
+            <div class="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px]">
+              <button type="button" onclick="jumpToTreeFamily('${fam.id}')" class="font-bold text-cyan-400 hover:underline">CV Blueprints →</button>
+              <button type="button" onclick="openDreamForFamily('${fam.id}')" class="font-bold text-violet-400 hover:underline">Simulate Path →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       14. TAB 6: SOCIAL MEDIA JOURNALISM 4-TRACK HUB
+       ========================================================================= */
+    function renderSMJHub() {
+      document.getElementById('smj-tracks-grid').innerHTML = SMJ_TRACKS.map(t => `
+        <div class="surface-card rounded-2xl p-5 space-y-3" style="border-top:3px solid ${t.accent};">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black px-2 py-0.5 rounded-lg" style="background:${t.accent}22; color:${t.accent};">TRACK ${t.num}</span>
+            <div class="flex gap-1">
+              ${t.families.map(fid => `<button type="button" onclick="jumpToTreeFamily('${fid}')" class="text-[10px] font-bold px-2 py-0.5 rounded surface-2 text-cyan-400 hover:underline">${fid}</button>`).join('')}
+            </div>
+          </div>
+          <h3 class="text-base font-extrabold text-main">${t.title}</h3>
+          <p class="text-xs text-sub leading-relaxed">${t.desc}</p>
+          <div>
+            <div class="text-[10px] font-extrabold uppercase text-dim mb-1">Key Hiring Titles</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${t.titles.map(role => `<span class="px-2 py-0.5 rounded-lg surface-2 text-[11px] font-bold text-main">${role}</span>`).join('')}
+            </div>
+          </div>
+          <div>
+            <div class="text-[10px] font-extrabold uppercase text-dim mb-1">Verification &amp; Tool Stack</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${t.skills.map(sk => `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-400 text-[10px] font-semibold">${sk}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('smj-orgs-grid').innerHTML = SMJ_ORGS.map(o => `
+        <div class="surface-2 rounded-xl p-3.5 space-y-1">
+          <div class="text-xs font-extrabold text-main">${o.name}</div>
+          <div class="text-[10px] font-bold text-cyan-400">📍 ${o.hub}</div>
+          <div class="text-[11px] text-dim leading-snug pt-0.5">${o.focus}</div>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       15. BOOTSTRAP ON LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        document.getElementById('hdr-role-count').textContent = TOTAL_ROLES;
+        initDreamSelectors();
+        initFitCheck();
+        renderRadar();
+        renderTreeFilterPills();
+        renderTree();
+        renderTreeDetailPanel();
+        renderDreamSimulator();
+        renderLaddersGallery();
+        renderSMJHub();
+        switchTab('radar');
+      } catch (err) {
+        console.error('Initialization error:', err);
+        showToast('Error initializing dashboard — check console.');
+      }
+    });
+  </script>
+</body>
+</html>
